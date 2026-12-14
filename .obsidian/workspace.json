@@ -30,9 +30,37 @@
               "icon": "lucide-file",
               "title": "คาบที่ 2"
             }
+          },
+          {
+            "id": "ee11fd2b7f115b66",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Signal/Chapter 1 Complete.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Chapter 1 Complete"
+            }
+          },
+          {
+            "id": "ac7c9f99de5f74eb",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Signal/Even-Odd.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Even-Odd"
+            }
           }
         ],
-        "currentTab": 1
+        "currentTab": 3
       }
     ],
     "direction": "vertical"
@@ -94,8 +122,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300,
-    "collapsed": true
+    "width": 300
   },
   "right": {
     "id": "88010ab7afddd103",
@@ -200,28 +227,38 @@
       "bases:สร้างฐานใหม่": false
     }
   },
-  "active": "50c648e735d0fd81",
+  "active": "ac7c9f99de5f74eb",
   "lastOpenFiles": [
-    "Pasted image 20261118095317.png",
-    "Pasted image 20261118094223.png",
-    "Signal/Signal Graph.canvas",
+    "Signal/Chapter 1 Complete.md",
     "Signal/คาบที่ 2.md",
-    "Pasted image 20261118093356.png",
-    "ยินดีต้อนรับ.md",
-    "Pasted image 20261118092907.png",
-    "Pasted image 20261118092824.png",
-    "Pasted image 20261118092443.png",
-    "Signal/PDF 1.md",
-    "Signal/Energy-Power.md",
+    "Signal/Lecture Notes Ch1.md",
+    "Signal/Exercises Ch1.md",
     "Signal/Basic Signals.md",
+    "Signal/PDF 1.md",
     "Signal/00 Map Signal.md",
+    "Signal/assets/Ch1_S115.png",
+    "Signal/assets/Ch1_S059.png",
+    "Signal/assets/Ch1_S016.png",
+    "Signal/assets/Ch1_S015.png",
+    "Signal/assets/Ch1_S011.png",
+    "Signal/assets/Ch1_S006.png",
+    "Signal/assets/Ch1_S004.png",
+    "Signal/Even-Odd.md",
+    "Pasted image 20261118092443.png",
+    "Pasted image 20261118092155.png",
+    "DesignTjinking/อบรม Mastering Design Thinking for Innovation.md",
+    "ยังไม่ได้ตั้งชื่อ.md",
+    "DesignTjinking",
+    "Pasted image 20261118101121.png",
+    "README.md",
+    "Signal/Signal Graph.canvas",
+    "ยินดีต้อนรับ.md",
+    "Signal/Energy-Power.md",
     "ยังไม่ได้ตั้งชื่อ.canvas",
     "ยังไม่ได้ตั้งชื่อ.base",
     "Signal/System Types.md",
     "Signal/Operations.md",
     "Signal/Periodic.md",
-    "Signal/Even-Odd.md",
-    "Pasted image 20261118092155.png",
     "Signal"
   ]
 }

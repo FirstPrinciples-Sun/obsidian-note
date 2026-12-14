@@ -12,6 +12,11 @@ lecturer: อ.ดร.นวภัค เอื้ออนันต์
 
 ---
 
+> [!tip] ฉบับสมบูรณ์ (PPTX + วิดีโอ 6 คาบ + แบบฝึกหัดท้ายบท 214–234)
+> ดูเนื้อหาฉบับเต็มที่มีสมการ LaTeX ครบทุกตัวอย่าง `1.1–1.50` ได้ที่ [[Chapter 1 Complete]], สรุปตามคาบจากวิดีโอที่ [[Lecture Notes Ch1]], และเฉลยแบบฝึกหัด+แนวข้อสอบที่ [[Exercises Ch1]]
+
+---
+
 ## สารบัญ
 
 - [[#1 สัญญาณคืออะไร|1 สัญญาณ]]
@@ -207,7 +212,7 @@ flowchart TD
 > [!example] ตัวอย่างคำนวณ
 > - **1.5** `x(t)=e^-t, t≥0` → `E = ∫₀^∞ e^-2t = 1/2` → Energy
 > - **1.6** `x(n)=(1/2)^n, n≥0` → `E = Σ(1/4)^n = 1/(1-1/4) = 4/3` (อนุกรมเรขา `Σa^n = 1/(1-a)`) → Energy
-> - **1.7** `x(n)=2, n≥0` → `E = Σ4 = ∞`, `P = lim 4(N+1)/(2N+1) = ∞` → **ไม่เป็นทั้งคู่**
+> - **1.7** `x(n)=2^n, n≥0` → `E = Σ4^n = ∞`, `P = lim Σ4^n/(2N+1) = ∞` → **ไม่เป็นทั้งคู่**
 
 > [!summary] ท่องสอบ 3 บรรทัด
 > - **Periodic เป็น Power เสมอ:** CT `P = 1/T∫_T x²`, DT `P = 1/N Σ x²`
@@ -422,4 +427,4 @@ flowchart TD
 
 ---
 
-*โยงทั้งหมด: [[00 Map Signal]] | [[Even-Odd]] | [[Periodic]] | [[Energy-Power]] | [[Basic Signals]] | [[Operations]] | [[System Types]] | [[Signal Graph.canvas|เปิด Canvas]] — ต่อด้วย `[[คาบที่ 2]]`*
+*โยงทั้งหมด: [[00 Map Signal]] | [[Chapter 1 Complete]] | [[Lecture Notes Ch1]] | [[Exercises Ch1]] | [[Even-Odd]] | [[Periodic]] | [[Energy-Power]] | [[Basic Signals]] | [[Operations]] | [[System Types]] | [[Signal Graph.canvas|เปิด Canvas]] — ต่อด้วย `[[คาบที่ 2]]`*
