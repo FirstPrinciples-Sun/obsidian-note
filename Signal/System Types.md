@@ -16,40 +16,78 @@ tags:
 
 ---
 
+## การอธิบายระบบด้วยตัวดำเนินการ (Slides 149–151)
+
+เรานำตัวดำเนินการพื้นฐานใน [[Operations]] มาประกอบเป็นระบบได้ เช่น ระบบหาค่าเฉลี่ย 3 จุดของสัญญาณ DT:
+$$y(n) = \frac{1}{3}\big(x(n) + x(n-1) + x(n-2)\big)$$
+*(หมายเหตุ: "6 ชนิดของระบบ" ไม่ได้แปลว่ามี 6 ระบบแยกขาดจากกัน แต่คือ **6 คุณสมบัติ** ที่ใช้วิเคราะห์ระบบเดียวกัน)*
+
 ![[Ch1_S150.png|550]]
+
+---
 
 ## 1. Memoryless vs. Having Memory (Slides 152–156)
 
-- **Memoryless:** Output ปัจจุบันขึ้นกับ Input ณ เวลาปัจจุบันเท่านั้น
-- **Having Memory:** ขึ้นกับ Input ในอดีต ($t-t_0, n-n_0$) หรืออนาคต ($t+t_0, n+n_0$) ด้วย (มี Time shift/reflection/scaling หรือ Integrate ที่ไม่หักล้างกัน)
-- **Ex 1.20:** $y(n) = |x(n)| \implies$ **Memoryless**
-- **Ex 1.21:** $y(t) = x^2(t) + 2x(t) + 1 \implies$ **Memoryless**
-- **Ex 1.22:** $y(n) = \frac{1}{3}(x(n)+x(n-1)+x(n-2)) \implies$ **Having Memory**
-- **Ex 1.23:** $y(t) = \int_{t-T}^{t+T} x^2(\tau)\,d\tau \implies$ **Having Memory**
+- **Memoryless (ไม่มีความจำ):** Output ณ ปัจจุบันขึ้นกับ Input ณ เวลาปัจจุบัน ($t$ หรือ $n$) เท่านั้น
+- **Having Memory (มีความจำ):** Output มีส่วนที่ขึ้นกับ Input ในอดีต ($t-t_0, n-n_0$) หรืออนาคต ($t+t_0, n+n_0$)
+- **จุดสังเกต:** ถ้าสมการมี Time Shift, Time Reflection, Time Scaling หรือ Integrate ที่ไม่หักล้างกัน $\implies$ **มี Memory**
+
+| ตัวอย่าง | สมการระบบ | เหตุผล | สรุป |
+|---|---|---|---|
+| **Ex 1.20** | $y(n) = \|x(n)\|$ | $y(n)$ ขึ้นกับ $x(n)$ ปัจจุบันอย่างเดียว | **Memoryless** |
+| **Ex 1.21** | $y(t) = x^2(t) + 2x(t) + 1$ | $y(t)$ ขึ้นกับ $x(t)$ ปัจจุบันอย่างเดียว | **Memoryless** |
+| **Ex 1.22** | $y(n) = \frac{1}{3}(x(n)+x(n-1)+x(n-2))$ | ใช้ $x(n-1)$ (อดีต 1 sample) และ $x(n-2)$ (อดีต 2 sample) | **Having Memory** |
+| **Ex 1.23** | $y(t) = \int_{t-T}^{t+T} x^2(\tau)\,d\tau$ | ขอบเขตอินทิเกรตครอบคลุมตั้งแต่อดีต $t-T$ ถึงอนาคต $t+T$ | **Having Memory** |
 
 ---
 
 ## 2. Causal vs. Noncausal (Slides 157–166)
 
-- **Causal (สมเหตุผล):** Output ปัจจุบันไม่ขึ้นกับ Input ในอนาคต → **ระบบ Realtime/Online ต้องเป็น Causal เท่านั้น** (Noncausal ใช้ได้เฉพาะแบบ **Offline**)
-- กฎเช็ค: (1) Memoryless $\to$ Causal เสมอ, (2) Time shift ต้องเป็น Time delay เท่านั้น, (3) มี Time reflection หรือ Time scaling $\to$ **Noncausal**, (4) ขอบเขตอินทิเกรตห้ามเกิน $t$
-- **Ex 1.24:** $y(n) = \frac{1}{3}(x(n)+x(n-1)+x(n-2)) \implies$ **Causal**
-- **Ex 1.25:** $y(n) = \frac{1}{3}(x(n+1)+x(n)+x(n-1)) \implies$ **Noncausal** (มี $x(n+1)$)
-- **Ex 1.26:** $y(t) = \int_{t-T}^{t+T} x^2(\tau)\,d\tau \implies$ **Noncausal** (ขอบเขตบน $t+T$)
-- **Ex 1.27 (Accumulator):** $y(n) = y(n-1) + x(n) \implies$ **Causal**
-- **Ex 1.28:** $y(n) = x(2n) \implies$ **Noncausal** ($n=1: y(1)=x(2)$)
-- **Ex 1.29:** $y(n) = x(-n) \implies$ **Noncausal** ($n=-1: y(-1)=x(1)$)
-- **Ex 1.30:** $y(t) = x(0.5t) \implies$ **Noncausal** ($t=-1: y(-1)=x(-0.5)$)
+- **Causal (สมเหตุผล):** Output ณ ปัจจุบัน **ไม่ขึ้นกับ Input ในอนาคต** (ต้องมีเหตุก่อนจึงเกิดผล)
+  - **ระบบที่ทำงานแบบ Realtime / Online ต้องเป็น Causal เท่านั้น**
+  - ระบบ **Noncausal** ใช้งานจริงไม่ได้แบบ Realtime แต่ **ใช้แบบ Offline ได้** (เช่น อ่านข้อมูลที่บันทึกไว้ครบทั้งหมดใน Hard Disk มาประมวลผล)
+- **หลักเช็ค 4 ข้อ (Slide 158):**
+  1. ถ้าระบบเป็น Memoryless $\implies$ **Causal เสมอ**
+  2. ถ้ามี Time Shift $\implies$ ต้องเป็น **Time Delay** ($t-t_0$) เท่านั้น ห้ามมี Time Advance ($t+t_0$)
+  3. ถ้ามี **Time Reflection** หรือ **Time Scaling** $\implies$ **ไม่เป็น Causal** (เพราะฝั่งลบหรือฝั่งบวกบางค่าจะอ้างอิงอนาคต)
+  4. ถ้ามีการ Integrate $\implies$ ขอบเขตการอินทิเกรตต้องไม่เกินเวลาปัจจุบัน $t$
+
+| ตัวอย่าง | สมการระบบ | วิธีเช็ค / แทนค่าพิสูจน์ | สรุป |
+|---|---|---|---|
+| **Ex 1.24** | $y(n) = \frac{1}{3}(x(n)+x(n-1)+x(n-2))$ | ใช้ปัจจุบันและอดีตเท่านั้น ไม่มีอนาคต | **Causal** |
+| **Ex 1.25** | $y(n) = \frac{1}{3}(x(n+1)+x(n)+x(n-1))$ | มีพจน์ $x(n+1)$ ซึ่งเป็น Input ในอนาคตล่วงหน้า 1 sample *(ใช้ได้เฉพาะ Offline)* | **Noncausal** |
+| **Ex 1.26** | $y(t) = \int_{t-T}^{t+T} x^2(\tau)\,d\tau$ | ขอบเขตบน $t+T$ ล้ำไปในอนาคต $T$ หน่วย | **Noncausal** |
+| **Ex 1.27** | **Accumulator:** $y(n) = y(n-1) + x(n)$ | ใช้ Output ในอดีต $y(n-1)$ + Input ปัจจุบัน $x(n)$ ไม่มีอนาคต | **Causal** |
+| **Ex 1.28** | $y(n) = x(2n)$ | ลอง $n=1 \implies y(1)=x(2)$, $n=2 \implies y(2)=x(4)$ (เมื่อ $n>0$ ใช้อนาคต!) | **Noncausal** |
+| **Ex 1.29** | $y(n) = x(-n)$ | ลอง $n=-1 \implies y(-1)=x(1)$ (เมื่อ $n<0$ เอาค่าอนาคต $n=1$ มาใช้!) | **Noncausal** |
+| **Ex 1.30** | $y(t) = x(0.5t)$ | ลอง $t=-1 \implies y(-1)=x(-0.5)$ ($-0.5 > -1$ จึงอยู่ในอนาคตของ $t=-1$!) | **Noncausal** |
 
 ---
 
 ## 3. BIBO Stable vs. Unstable (Slides 167–172)
 
-- **นิยาม:** Bounded Input ($|x| \le M_x < \infty$) $\implies$ Bounded Output ($|y| \le M_y < \infty$) สำหรับทุก $t$ หรือ $n$
-- **Ex 1.31 (Accumulator):** ป้อน $x(n)=u(n)$ ($\max|x(n)|=1$) ได้ $y(n)=n+1 \xrightarrow{n\to\infty} \infty \implies$ **Unstable** *(ในคอมฯ ทำให้เกิด Overflow!)*
-- **Ex 1.32:** $y(n) = \frac{1}{3}(x(n)+x(n-1)+x(n-2)) \implies \max|y(n)| \le M_x < \infty \implies$ **BIBO Stable**
-- **Ex 1.33:** $y(n) = |x(n) - x(n-1)| \implies \max|y(n)| \le \max|x(n)| + \max|x(n-1)| = 2M_x < \infty \implies$ **BIBO Stable**
-  *(ระวัง: $\max|a - b| \le \max|a| + \max|b|$ ไม่ใช่ $\max|a| - \max|b|$)*
+- **นิยาม (Bounded-Input Bounded-Output):**
+  ถ้า Input มีขอบเขตจำกัด ($|x(t)| \le M_x < \infty$ หรือ $|x(n)| \le M_x < \infty$) แล้ว Output ต้องมีขอบเขตจำกัดด้วย ($|y| \le M_y < \infty$) สำหรับทุกเวลา
+- **วิธีตรวจ:**
+  - จะพิสูจน์ว่า **Unstable:** หาตัวอย่างค้านเพียง **1 กรณี** ที่ Input Bounded แต่ Output ลู่ออกเป็น $\infty$
+  - จะพิสูจน์ว่า **Stable:** สมมติ $|x|\le M_x < \infty$ แล้วจัดอสมการพิสูจน์ให้ได้ว่า $|y| \le M_y < \infty$
+
+> [!example] ตัวอย่าง 1.31 – 1.33
+> - **Ex 1.31 (Accumulator):** $y(n) = y(n-1) + x(n)$ *(เริ่มที่ $y(-1)=0$)*
+>   - ทดสอบป้อน $x(n) = u(n)$ ($\max|x(n)| = 1 < \infty$):
+>   - $y(0)=1,\; y(1)=2,\; y(2)=3,\; \dots,\; y(n) = n+1 \implies \lim_{n\to\infty} y(n) = \infty$
+>   - **สรุป:** **Unstable** *(ในคอมพิวเตอร์ถ้าบวกสะสมไม่หยุดจะเกิด Integer Overflow เช่น เกิน 8-bit `255` หรือ 16-bit `65535`)*
+> - **Ex 1.32:** $y(n) = \frac{1}{3}(x(n)+x(n-1)+x(n-2))$
+>   - กำหนด $0 < \max|x(n)| = M_x < \infty$:
+>   - $\max|y(n)| = \frac{1}{3}\max|x(n)+x(n-1)+x(n-2)| \le \frac{1}{3}\big(\max|x(n)|+\max|x(n-1)|+\max|x(n-2)|\big) = \frac{1}{3}(M_x+M_x+M_x) = M_x < \infty$
+>   - **สรุป:** **BIBO Stable**
+> - **Ex 1.33:** $y(n) = |x(n) - x(n-1)|$
+>   - $\max|y(n)| = \max|x(n) - x(n-1)| \le \max|x(n)| + \max|x(n-1)| = M_x + M_x = 2M_x < \infty$
+>   - **สรุป:** **BIBO Stable**
+
+> [!warning] กับดักอสมการสามเหลี่ยมใน Ex 1.33!
+> ต้องใช้ $\max|a - b| \le \max|a| + \max|b|$ **ห้ามเขียน $\max|a| - \max|b|$ เด็ดขาด!**
+> *(เช็ค: ถ้า $a=2, b=-1 \implies |2-(-1)| = 3$ ซึ่งมากกว่า $|2|-|-1|=1$)*
 
 ![[Ch1_S169.png|550]]
 
@@ -57,41 +95,81 @@ tags:
 
 ## 4. Linear vs. Nonlinear (Slides 173–181)
 
-- รวม **Homogeneity** + **Superposition**: ป้อน $ax_1+bx_2$ ต้องได้ Output เป็น $ay_1+by_2$
-- **Ex 1.34:** $y(t) = Ax(t)+B \implies$ **Nonlinear** *(กับดัก!)*
-- **Ex 1.35 (Amplitude Modulation):** $y(t) = x(t)\cos(\omega_0 t) \implies$ **Linear**
-- **Ex 1.36:** $y(n) = (x(n)-x(n-1))^2 \implies$ **Nonlinear**
+ระบบเชิงเส้นต้องมีครบทั้ง **2 คุณสมบัติย่อย**:
+1. **Homogeneity (ความเป็นเนื้อเดียวกัน):** ป้อน $ax(t) \implies$ ได้ $ay(t)$
+2. **Superposition:** ป้อน $x_1(t)+x_2(t) \implies$ ได้ $y_1(t)+y_2(t)$
+
+รวมเป็นนิยามเดียว: ป้อน $ax_1(t)+bx_2(t)$ ต้องได้ $ay_1(t)+by_2(t)$ (Slide 174)
+**วิธีพิสูจน์ 4 ขั้น:** (1) หา $y_1$ จาก $x_1$, (2) หา $y_2$ จาก $x_2$, (3) หา $y_3$ จาก $ax_1+bx_2$, (4) ตรวจว่า $y_3 \stackrel{?}{=} ay_1+by_2$
 
 ![[Ch1_S174.png|550]]
+
+> [!example] ตัวอย่าง 1.34 – 1.36 (วิธีทำครบ 4 ขั้น)
+> - **Ex 1.34 ($y(t) = Ax(t)+B$):** *(กับดัก! หน้าตาเหมือนเส้นตรง ม.ปลาย แต่...)*
+>   1. $y_1(t) = Ax_1(t)+B$
+>   2. $y_2(t) = Ax_2(t)+B$
+>   3. $y_3(t) = A(ax_1(t)+bx_2(t))+B = Aax_1(t)+Abx_2(t)+B$
+>   4. $ay_1(t)+by_2(t) = Aax_1(t)+Abx_2(t)+aB+bB \neq y_3(t)$ (เมื่อ $B\neq 0$) $\implies$ **Nonlinear**
+> - **Ex 1.35 ($y(t) = x(t)\cos(\omega_0 t)$ — Amplitude Modulation / วิทยุ AM):**
+>   1. $y_1(t) = x_1(t)\cos(\omega_0 t)$
+>   2. $y_2(t) = x_2(t)\cos(\omega_0 t)$
+>   3. $y_3(t) = (ax_1(t)+bx_2(t))\cos(\omega_0 t) = ax_1(t)\cos(\omega_0 t)+bx_2(t)\cos(\omega_0 t)$
+>   4. $ay_1(t)+by_2(t) = y_3(t)$ เท่ากันเป๊ะ $\implies$ **Linear**
+> - **Ex 1.36 ($y(n) = (x(n)-x(n-1))^2$):**
+>   1. $y_1(n) = (x_1(n)-x_1(n-1))^2$
+>   2. $y_2(n) = (x_2(n)-x_2(n-1))^2$
+>   3. $y_3(n) = \big((ax_1(n)+bx_2(n))-(ax_1(n-1)+bx_2(n-1))\big)^2 = \big((ax_1(n)-ax_1(n-1))+(bx_2(n)-bx_2(n-1))\big)^2$
+>   4. $ay_1(n)+by_2(n) = a(x_1(n)-x_1(n-1))^2 + b(x_2(n)-x_2(n-1))^2 \neq y_3(n)$ $\implies$ **Nonlinear**
 
 ---
 
 ## 5. Time Invariant vs. Time Variant (Slides 182–187)
 
-- วิธีพิสูจน์: ป้อน $x(t-t_0)$ ได้ $y_1(t)$ เทียบกับ $y(t-t_0)$ (แทน $t \to t-t_0$ **ทุกตำแหน่งที่มี $t$**)
-- **Ex 1.37:** $y(t) = Ax(t)+B \implies$ **Time Invariant**
-- **Ex 1.38 (AM):** $y(t) = x(t)\cos(\omega_0 t) \implies$ **Time Variant**
-- **Ex 1.39:** $y(n) = x(2n) \implies x(2n-n_0) \neq x(2(n-n_0)) \implies$ **Time Variant**
+- **ความหมาย:** คุณสมบัติของระบบไม่เปลี่ยนตามกาลเวลา (เหมือน **เครื่องคิดเลข** กด `1+1` วันนี้หรือปีหน้าก็ได้ `2` = Time Invariant; ต่างจาก **เสียงพูดมนุษย์** ที่สัปดาห์หน้าเป็นหวัดเสียงเปลี่ยน = Time Variant)
+- **วิธีพิสูจน์ 3 ขั้น (Slide 184):**
+  1. ป้อน Input $x(t-t_0)$ แล้วคำนวณ Output ตั้งชื่อว่า $y_1(t)$ *(ระวัง: ถ้ามี Scale/Reflect ให้คูณเฉพาะตัวแปร $t$!)*
+  2. นำสมการโจทย์มาแทน $t$ ด้วย $t-t_0$ **ทุกตำแหน่งที่มี $t$** เพื่อหา $y(t-t_0)$
+  3. เปรียบเทียบ $y_1(t) \stackrel{?}{=} y(t-t_0)$
 
 ![[Ch1_S183.png|550]]
+
+> [!example] ตัวอย่าง 1.37 – 1.39 (วิธีทำครบ 3 ขั้น)
+> - **Ex 1.37 ($y(t) = Ax(t)+B$):**
+>   1. ป้อน $x(t-t_0) \implies y_1(t) = Ax(t-t_0)+B$
+>   2. แทน $t\to t-t_0$ ในโจทย์ $\implies y(t-t_0) = Ax(t-t_0)+B$
+>   3. $y_1(t) = y(t-t_0) \implies$ **Time Invariant**
+> - **Ex 1.38 ($y(t) = x(t)\cos(\omega_0 t)$ — AM):**
+>   1. ป้อน $x(t-t_0) \implies y_1(t) = x(t-t_0)\cos(\omega_0 t)$ *(ตัว $\cos(\omega_0 t)$ ไม่ถูก shift)*
+>   2. แทน $t\to t-t_0$ ทุกตำแหน่ง $\implies y(t-t_0) = x(t-t_0)\cos(\omega_0(t-t_0))$
+>   3. $y_1(t) \neq y(t-t_0) \implies$ **Time Variant**
+> - **Ex 1.39 ($y(n) = x(2n)$):**
+>   1. ป้อน $x(n-n_0)$ แล้ว scale คูณ $2$ เฉพาะตัวแปร $n \implies y_1(n) = x(2n-n_0)$
+>   2. แทน $n\to n-n_0$ ในโจทย์ $\implies y(n-n_0) = x(2(n-n_0)) = x(2n-2n_0)$
+>   3. $x(2n-n_0) \neq x(2n-2n_0) \implies$ **Time Variant**
 
 ---
 
 ## 6. Invertible vs. Non-invertible (Slides 188–191)
 
-- ระบบ $h$ ย้อนกลับได้ ถ้ามีระบบ $h_{inv}$ ที่รับ $y(t)$ แล้วคืนค่า $x(t)$ ได้
-- **Ex 1.40 (Accumulator):** $y(n) = y(n-1)+x(n) \iff x(n) = y(n) - y(n-1)$ (**First Difference** เป็น Inverse) $\implies$ **Invertible**
+- ระบบ $h$ ย้อนกลับได้ (Invertible) ถ้าสามารถหาระบบผกผัน $h_{inv}$ ที่เมื่อป้อน $y(t)$ เข้าไปจะได้ $x(t)$ เดิมกลับคืนมา (คือจัดรูปสมการเขียน $x$ ในรูปฟังก์ชันของ $y$ ได้)
+- **Ex 1.40 (Accumulator):**
+  $$y(n) = y(n-1)+x(n) = \sum_{k=-\infty}^n x(k) \implies x(n) = y(n) - y(n-1)$$
+  สมการ $x(n) = y(n)-y(n-1)$ เรียกว่า **First Difference** ซึ่งเป็น Inverse ของ Accumulator $\implies$ **Invertible**
 
 ![[Ch1_S189.png|450]] ![[Ch1_S191.png|450]]
 
 ---
 
-## 7. ตรวจระบบจากกราฟ Input-Output (Slides 192–203)
+## 7. ตรวจคุณสมบัติของระบบจากกราฟ Input-Output (Slides 192–203)
 
-- **Memory (Ex 1.41–1.42):** จุดเริ่ม + จุดจบตรงกัน = Memoryless (1.41); จบไม่ตรง = Memory (1.42)
-- **Causal (Ex 1.43–1.44):** จุดเริ่ม Output ห้ามมาก่อน Input (1.43 Causal, 1.44 Noncausal)
-- **Time Invariant (Ex 1.45–1.46):** Shift เท่าแต่ขนาด $1.5$ เท่า (1.45 TV); Shift ไม่เท่า $t_0=1$ vs $2$ (1.46 TV)
-- **Linear (Ex 1.47–1.48):** $x_3 = 2x_1 \pm x_2 \implies y_3 = 2y_1 \pm y_2$ (Linear)
+- **Memory (Ex 1.41–1.42):** จุดเริ่มตรงกัน **และ** จุดจบตรงกัน = Memoryless (Ex 1.41: `[0,2] → [0,2]`); ไม่ตรง = Having Memory (Ex 1.42: `[0,1] → [0,2]`)
+- **Causal (Ex 1.43–1.44):** จุดเริ่ม Output ห้ามอยู่ก่อนจุดเริ่ม Input (Ex 1.43: เริ่มที่ `0` ทั้งคู่ $\to$ Causal; Ex 1.44: Output เริ่มที่ `0` มาก่อน Input ที่เริ่ม `1` $\to$ Noncausal)
+- **Time Invariant (Ex 1.45–1.46):** ถ้า $x_2(t)=x_1(t-t_0)$ ต้องได้ $y_2(t)=y_1(t-t_0)$ เป๊ะ
+  - **Ex 1.45:** $x_2(t)=x_1(t-1)$ แต่ $y_2(t)=1.5y_1(t-1)$ (Shift ตรงกัน $t_0=1$ แต่ขนาดโตขึ้น $1.5$ เท่า) $\implies$ **Time Variant**
+  - **Ex 1.46:** $x_2(t)=x_1(t-1)$ ($t_0=1$) แต่ $y_2(t)=y_1(t-2)$ ($t_0=2$) Shift ไม่ตรงกัน $\implies$ **Time Variant**
+- **Linear (Ex 1.47–1.48):** ความสัมพันธ์เชิงเส้นระหว่าง Input กับ Output ต้องเหมือนกัน:
+  - **Ex 1.47:** $x_3(t) = 2x_1(t)+x_2(t)$ และ $y_3(t) = 2y_1(t)+y_2(t) \implies$ **Linear**
+  - **Ex 1.48:** $x_3(t) = 2x_1(t)-x_2(t)$ และ $y_3(t) = 2y_1(t)-y_2(t) \implies$ **Linear**
 
 ![[Ch1_S194.png|300]] ![[Ch1_S195.png|300]] ![[Ch1_S196.png|300]] ![[Ch1_S197.png|300]]
 ![[Ch1_S199.png|300]] ![[Ch1_S200.png|300]] ![[Ch1_S202.png|300]] ![[Ch1_S203.png|300]]
@@ -100,12 +178,44 @@ tags:
 
 ## 8. ระบบ LTI — Linear Time-Invariant (Slides 204–213)
 
-หากรู้คู่ $(x_1, y_1)$ และ $x_2(t) = \sum_k c_k x_1(t-t_k)$ จะได้ $y_2(t) = \sum_k c_k y_1(t-t_k)$ ทันที!
-- **Ex 1.49 (CT LTI):** $x_2(t) = x_1(t) + 2x_1(t-1) - x_1(t-2) \implies y_2(t) = y_1(t) + 2y_1(t-1) - y_1(t-2)$
-- **Ex 1.50 (DT LTI):** $x_1(n)=\{\underset{\uparrow}{1}, 2\}$, $x_2(n)=\{\underset{\uparrow}{2}, 3, -1, 2\}$, $y_1(n)=\{\underset{\uparrow}{2}, 1, 0, -1, -2\} \implies x_2(n)=2x_1(n)-x_1(n-1)+x_1(n-2) \implies y_2(n)=\{\underset{\uparrow}{4}, 0, 1, -1, -3, 1, -2\}$
+ระบบที่มีทั้ง **Linear** และ **Time Invariant** ในตัว — สำคัญมากเพราะเป็นพระเอกตลอด **บทที่ 2** และช่วยวิเคราะห์ Output ของ Input ซับซ้อนได้ง่าย:
+หากรู้คู่ $(x_1, y_1)$ และเขียน Input ใหม่ $x_2$ ในรูปผลรวมของ $x_1$ ที่เลื่อนเวลาได้:
+$$x_2(t) = \sum_k c_k x_1(t - t_k) \implies y_2(t) = \sum_k c_k y_1(t - t_k)$$
+
+> [!example] ตัวอย่าง 1.49 (CT LTI — Slides 205–207)
+> - จากกราฟ: $x_1(t)$ พัลส์สูง $1$ ช่วง $[0,1]$ → $y_1(t)$ คางหมูช่วง $[0,2]$
+> - แยกกราฟ $x_2(t)$ เป็นส่วนๆ เทียบ $x_1(t)$: $[0,1]$ สูง $+1$, $[1,2]$ สูง $+2$, $[2,3]$ สูง $-1$:
+>   $$x_2(t) = x_1(t) + 2x_1(t-1) - x_1(t-2)$$
+> - ดังนั้นได้ Output ทันทีโดยเปลี่ยน $x_1 \to y_1$:
+>   $$y_2(t) = y_1(t) + 2y_1(t-1) - y_1(t-2)$$
+> - นำกราฟ $y_1(t)$, $2y_1(t-1)$ (เลื่อนขวา 1, สูง 2), และ $-y_1(t-2)$ (เลื่อนขวา 2, กลับหัว) มาบวกทีละช่วง ($[0,1], [1,2], [2,3], [3,4]$)
 
 ![[Ch1_S205.png|300]] ![[Ch1_S206.png|300]] ![[Ch1_S207.png|300]]
+
+> [!example] ตัวอย่าง 1.50 (DT LTI — Slides 208–213) *(ตัวอย่างที่ยากที่สุดในบทที่ 1)*
+> 1. **แปลงกราฟเป็น Set (ลูกศร $\uparrow$ คือตำแหน่ง $n=0$):**
+>    - $x_1(n) = \{\underset{\uparrow}{1}, 2\}$ (ยาว 2 จุด: $n=0,1$)
+>    - $x_2(n) = \{\underset{\uparrow}{2}, 3, -1, 2\}$ (ยาว 4 จุด: $n=0,1,2,3$)
+>    - $y_1(n) = \{\underset{\uparrow}{2}, 1, 0, -1, -2\}$ (ยาว 5 จุด: $n=0,1,2,3,4$)
+> 2. **หาความสัมพันธ์ $x_2(n) = c_0 x_1(n) + c_1 x_1(n-1) + c_2 x_1(n-2)$:** *(shift ไกลสุด $3-1=2$)*
+>    | Input \ $n$ | 0 | 1 | 2 | 3 |
+>    |---|---|---|---|---|
+>    | $c_0 x_1(n)$ | $c_0$ | $2c_0$ | | |
+>    | $c_1 x_1(n-1)$ | | $c_1$ | $2c_1$ | |
+>    | $c_2 x_1(n-2)$ | | | $c_2$ | $2c_2$ |
+>    | **รวม = $x_2(n)$** | **2** | **3** | **-1** | **2** |
+>    - แก้สมการทีละหลัก: $c_0 = 2$; $2c_0+c_1=3 \Rightarrow c_1=-1$; $2c_2=2 \Rightarrow c_2=1$ *(เช็คหลัก $n=2$: $2(-1)+1 = -1$ ตรงเป๊ะ!)*
+>    - ได้ $x_2(n) = 2x_1(n) - x_1(n-1) + x_1(n-2)$
+> 3. **คำนวณ $y_2(n) = 2y_1(n) - y_1(n-1) + y_1(n-2)$:**
+>    | Term \ $n$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+>    |---|---|---|---|---|---|---|---|
+>    | $2y_1(n)$ | 4 | 2 | 0 | -2 | -4 | | |
+>    | $-y_1(n-1)$ | | -2 | -1 | 0 | 1 | 2 | |
+>    | $+y_1(n-2)$ | | | 2 | 1 | 0 | -1 | -2 |
+>    | **ผลรวม = $y_2(n)$** | **4** | **0** | **1** | **-1** | **-3** | **1** | **-2** |
+>    - **คำตอบ:** $y_2(n) = \{\underset{\uparrow}{4}, 0, 1, -1, -3, 1, -2\}$
+
 ![[Ch1_S208.png|300]] ![[Ch1_S209.png|300]] ![[Ch1_S210.png|300]]
 ![[Ch1_S211.png|400]] ![[Ch1_S213.png|400]]
 
-- ดู **แบบฝึกหัด 5.1, 5.2, 6.1, 6.2** พร้อมภาพเฉลยลายมือใน [[Exercises Ch1#ข้อ 5: ตรวจสอบคุณสมบัติ 5 ข้อของระบบจากสมการ (Slides 225–229)|Exercises Ch1]]
+- ไปฝึกต่อที่ **แบบฝึกหัด 5.1, 5.2, 6.1, 6.2** พร้อมภาพเฉลยลายมือใน [[Exercises Ch1#ข้อ 5: ตรวจสอบคุณสมบัติ 5 ข้อของระบบจากสมการ (Slides 225–229)|Exercises Ch1]]
