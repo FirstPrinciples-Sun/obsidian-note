@@ -51,12 +51,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Signal/Even-Odd.md",
-                "mode": "source",
+                "file": "README.md",
+                "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Even-Odd"
+              "title": "README"
             }
           }
         ],
@@ -227,14 +227,15 @@
       "bases:สร้างฐานใหม่": false
     }
   },
-  "active": "d5096113c26972e4",
+  "active": "ac7c9f99de5f74eb",
   "lastOpenFiles": [
+    "Signal/Chapter 1 Complete.md",
+    "Signal/Even-Odd.md",
+    "Signal/Exercises Ch1.md",
     "Slide_Signal/Chapter 1.pptx",
     "Slide_Signal",
-    "Signal/Chapter 1 Complete.md",
     "Signal/คาบที่ 2.md",
     "Signal/Lecture Notes Ch1.md",
-    "Signal/Exercises Ch1.md",
     "Signal/Basic Signals.md",
     "Signal/PDF 1.md",
     "Signal/00 Map Signal.md",
@@ -245,7 +246,6 @@
     "Signal/assets/Ch1_S011.png",
     "Signal/assets/Ch1_S006.png",
     "Signal/assets/Ch1_S004.png",
-    "Signal/Even-Odd.md",
     "Pasted image 20261118092443.png",
     "Pasted image 20261118092155.png",
     "DesignTjinking/อบรม Mastering Design Thinking for Innovation.md",
