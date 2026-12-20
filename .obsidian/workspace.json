@@ -8,16 +8,6 @@
         "type": "tabs",
         "children": [
           {
-            "id": "f327a16c3a1f3946",
-            "type": "leaf",
-            "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "มุมมองกราฟ"
-            }
-          },
-          {
             "id": "50c648e735d0fd81",
             "type": "leaf",
             "state": {
@@ -37,30 +27,100 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Signal/Chapter 1 Complete.md",
+                "file": "DLD/DLD Exam Cheat Sheet & Slide Errata.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Chapter 1 Complete"
+              "title": "DLD Exam Cheat Sheet & Slide Errata"
             }
           },
           {
-            "id": "ac7c9f99de5f74eb",
+            "id": "3e1382ddafd59897",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "README.md",
+                "file": "Signal/System Types.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "README"
+              "title": "System Types"
+            }
+          },
+          {
+            "id": "6aee0d0a5fba48b5",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Signal/Operations.md",
+                "mode": "preview",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Operations"
+            }
+          },
+          {
+            "id": "68d5c59c50a2d8eb",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Signal/Basic Signals.md",
+                "mode": "preview",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Basic Signals"
+            }
+          },
+          {
+            "id": "d09dd595261d09f7",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Signal/Energy-Power.md",
+                "mode": "preview",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Energy-Power"
+            }
+          },
+          {
+            "id": "02c973a460e597b0",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Signal/Periodic.md",
+                "mode": "preview",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Periodic"
+            }
+          },
+          {
+            "id": "5bfac115d836a862",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Signal/Exercises Ch1.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Exercises Ch1"
             }
           }
         ],
-        "currentTab": 3
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -227,18 +287,31 @@
       "bases:สร้างฐานใหม่": false
     }
   },
-  "active": "ac7c9f99de5f74eb",
+  "active": "ee11fd2b7f115b66",
   "lastOpenFiles": [
+    "DLD/DLD_Interactive_Studio.html",
+    "DLD/DLD Graph.canvas",
+    "DLD/DLD Exam Cheat Sheet & Slide Errata.md",
+    "DLD/Chapter 1 - Introduction.md",
+    "DLD/00 Map DLD.md",
     "Signal/Chapter 1 Complete.md",
-    "Signal/Even-Odd.md",
     "Signal/Exercises Ch1.md",
+    "Signal/Lecture Notes Ch1.md",
+    "Signal/System Types.md",
+    "Signal/Operations.md",
+    "Signal/Basic Signals.md",
+    "Signal/Energy-Power.md",
+    "Signal/Periodic.md",
+    "ยังไม่ได้ตั้งชื่อ.canvas",
+    "Signal/Signal Graph.canvas",
+    "Signal/00 Map Signal.md",
+    "Signal/Even-Odd.md",
+    "Signal/คาบที่ 2.md",
+    "Signal/PDF 1.md",
+    "README.md",
+    "Signal/Chapter_1_Interactive_Lesson.html",
     "Slide_Signal/Chapter 1.pptx",
     "Slide_Signal",
-    "Signal/คาบที่ 2.md",
-    "Signal/Lecture Notes Ch1.md",
-    "Signal/Basic Signals.md",
-    "Signal/PDF 1.md",
-    "Signal/00 Map Signal.md",
     "Signal/assets/Ch1_S115.png",
     "Signal/assets/Ch1_S059.png",
     "Signal/assets/Ch1_S016.png",
@@ -252,15 +325,8 @@
     "ยังไม่ได้ตั้งชื่อ.md",
     "DesignTjinking",
     "Pasted image 20261118101121.png",
-    "README.md",
-    "Signal/Signal Graph.canvas",
     "ยินดีต้อนรับ.md",
-    "Signal/Energy-Power.md",
-    "ยังไม่ได้ตั้งชื่อ.canvas",
     "ยังไม่ได้ตั้งชื่อ.base",
-    "Signal/System Types.md",
-    "Signal/Operations.md",
-    "Signal/Periodic.md",
     "Signal"
   ]
 }

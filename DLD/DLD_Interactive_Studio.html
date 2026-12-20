@@ -1,0 +1,3084 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Logic Design Studio: บทที่ 1 ถึง 4</title>
+  <meta name="description" content="สตูดิโอเรียนรู้โต้ตอบวิชา Digital Logic Design ครบ 4 บท 143 สไลด์ พร้อมห้องทดลอง K-Map สด, 2's Complement & IEEE 754, CMOS Simulator, 7-Segment, ข้อสอบ 24 ข้อ และ Errata">
+  <style>
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Console (sibling of Signal EN 812102) · console: graphite · v2.0.0
+ * critique: Dual-theme graphite and Swiss cotton paper digital logic workbench; hairline ledger rules, crisp vector CMOS/K-Map simulators, zero card-in-card walls, 100% offline relative slide assets · status: active */
+
+:root {
+  color-scheme: dark;
+  --color-paper: oklch(14.5% 0.008 255);
+  --color-paper-2: oklch(18.5% 0.009 255);
+  --color-paper-3: oklch(11.5% 0.007 255);
+  --color-ink: oklch(95% 0.006 85);
+  --color-ink-2: oklch(82% 0.008 250);
+  --color-muted: oklch(68% 0.01 250);
+  --color-rule: oklch(28% 0.01 255);
+  --color-rule-2: oklch(40% 0.012 255);
+  --color-accent: oklch(81% 0.145 78);
+  --color-accent-ink: oklch(16% 0.035 72);
+  --color-accent-soft: oklch(27% 0.045 78);
+  --color-focus: oklch(81% 0.145 78);
+  --color-cool: oklch(76% 0.115 238);
+  --color-cool-soft: oklch(26% 0.045 238);
+  --color-ok: oklch(75% 0.135 152);
+  --color-ok-soft: oklch(23% 0.035 152);
+  --color-bad: oklch(69% 0.155 24);
+  --color-bad-soft: oklch(23% 0.035 24);
+  --color-loop-0: oklch(76% 0.15 72);
+  --color-loop-1: oklch(72% 0.14 235);
+  --color-loop-2: oklch(74% 0.15 155);
+  --color-loop-3: oklch(73% 0.16 25);
+  --color-loop-4: oklch(76% 0.14 315);
+  --color-loop-5: oklch(78% 0.13 195);
+  --color-wire-off: oklch(38% 0.01 255);
+  --color-scrim: oklch(8% 0.005 255 / 0.86);
+  --color-seg-off: oklch(22% 0.008 255);
+  --color-seg-on: oklch(72% 0.19 28);
+  --color-seg-glow: oklch(72% 0.19 28 / 0.35);
+
+  --font-display: "Host Grotesk", "IBM Plex Sans Thai", ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-display);
+  --font-outlier: "Atkinson Hyperlegible Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --radius-card: 10px;
+  --radius-pill: 6px;
+  --radius-chip: 4px;
+  --rule-hair: 1px;
+  --dur-micro: 90ms;
+  --dur-short: 170ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --tracking-display: -0.02em;
+}
+
+[data-theme="paper"] {
+  color-scheme: light;
+  --color-paper: oklch(97.5% 0.006 85);
+  --color-paper-2: oklch(94.6% 0.008 85);
+  --color-paper-3: oklch(99.5% 0.002 85);
+  --color-ink: oklch(18% 0.012 60);
+  --color-ink-2: oklch(34% 0.012 60);
+  --color-muted: oklch(49% 0.012 60);
+  --color-rule: oklch(85% 0.008 80);
+  --color-rule-2: oklch(70% 0.012 75);
+  --color-accent: oklch(54% 0.145 62);
+  --color-accent-ink: oklch(98% 0.004 85);
+  --color-accent-soft: oklch(92% 0.038 72);
+  --color-focus: oklch(50% 0.145 62);
+  --color-cool: oklch(45% 0.135 250);
+  --color-cool-soft: oklch(92% 0.032 245);
+  --color-ok: oklch(43% 0.13 152);
+  --color-ok-soft: oklch(92% 0.032 152);
+  --color-bad: oklch(50% 0.165 24);
+  --color-bad-soft: oklch(93% 0.03 24);
+  --color-loop-0: oklch(54% 0.14 62);
+  --color-loop-1: oklch(46% 0.14 245);
+  --color-loop-2: oklch(44% 0.13 155);
+  --color-loop-3: oklch(50% 0.16 25);
+  --color-loop-4: oklch(46% 0.14 315);
+  --color-loop-5: oklch(46% 0.12 195);
+  --color-wire-off: oklch(76% 0.01 80);
+  --color-scrim: oklch(15% 0.01 60 / 0.72);
+  --color-seg-off: oklch(89% 0.006 80);
+  --color-seg-on: oklch(55% 0.21 28);
+  --color-seg-glow: oklch(55% 0.21 28 / 0.25);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  caret-color: var(--color-accent);
+  scrollbar-color: var(--color-rule-2) var(--color-paper-2);
+}
+
+::selection {
+  background-color: var(--color-accent-soft);
+  color: var(--color-ink);
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: var(--tracking-display);
+  line-height: 1.2;
+  color: var(--color-ink);
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  min-width: 0;
+}
+
+p { margin: 0; }
+code, .mono {
+  font-family: var(--font-outlier);
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+code {
+  font-size: 0.9em;
+  background-color: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-chip);
+  padding: 0 var(--space-2);
+  color: var(--color-ink);
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Header / Workbench Chrome */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: var(--color-paper-3);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.topbar-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-5);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  margin-right: auto;
+}
+
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  border: var(--rule-hair) solid var(--color-accent);
+  color: var(--color-accent);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-outlier);
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.brand-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-ink);
+  line-height: 1.2;
+}
+
+.brand-sub {
+  font-size: 12.5px;
+  color: var(--color-muted);
+}
+
+.mode-nav {
+  display: flex;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-pill);
+  border: var(--rule-hair) solid transparent;
+  background-color: transparent;
+  color: var(--color-ink-2);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.nav-btn:hover {
+  background-color: var(--color-paper-2);
+  color: var(--color-ink);
+}
+
+.nav-btn[aria-selected="true"] {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-pill);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  background-color: transparent;
+  color: var(--color-ink);
+  font-size: 13.5px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color var(--dur-micro) var(--ease-out);
+}
+
+.theme-btn:hover {
+  border-color: var(--color-accent);
+}
+
+/* Shell */
+.shell {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-5) var(--space-16);
+}
+
+.workspace { display: none; }
+.workspace.active { display: block; }
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding-bottom: var(--space-4);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  margin-bottom: var(--space-6);
+}
+
+.section-head h1 {
+  font-size: clamp(26px, 3vw, 34px);
+}
+
+.section-head p {
+  font-size: 15px;
+  color: var(--color-muted);
+  max-width: 68ch;
+  margin-top: var(--space-2);
+}
+
+/* Controls & Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  background-color: transparent;
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+
+.btn:hover { border-color: var(--color-accent); }
+.btn:active { transform: translateY(1px); }
+
+.btn-primary {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.06);
+}
+
+.btn-sm {
+  padding: var(--space-1) var(--space-3);
+  font-size: 13px;
+}
+
+.btn-seg {
+  background-color: transparent;
+  border: var(--rule-hair) solid var(--color-rule);
+  color: var(--color-ink-2);
+}
+
+.btn-seg[aria-pressed="true"], .btn-seg.active {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.pill-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-chip);
+  border: var(--rule-hair) solid var(--color-rule);
+  background-color: var(--color-paper-2);
+  font-size: 13px;
+  color: var(--color-ink-2);
+}
+
+.pill-ok {
+  border-color: var(--color-ok);
+  background-color: var(--color-ok-soft);
+  color: var(--color-ok);
+}
+
+.pill-bad {
+  border-color: var(--color-bad);
+  background-color: var(--color-bad-soft);
+  color: var(--color-bad);
+}
+
+.pill-cool {
+  border-color: var(--color-cool);
+  background-color: var(--color-cool-soft);
+  color: var(--color-cool);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.field label {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.input, .select {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-pill);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  background-color: var(--color-paper-3);
+  color: var(--color-ink);
+  font-size: 14.5px;
+}
+
+.input:hover, .select:hover { border-color: var(--color-accent); }
+
+/* Panels (Single level) */
+.panel {
+  background-color: var(--color-paper-3);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  padding: var(--space-5);
+}
+
+.panel-title {
+  font-size: 17px;
+  font-weight: 500;
+  margin-bottom: var(--space-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.ledger-row {
+  padding: var(--space-3) 0;
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.ledger-row:first-child { border-top: none; padding-top: 0; }
+
+/* Grid Layouts */
+.grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+.grid-kmap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.grid-learn {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.grid-slides {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: var(--space-4);
+}
+
+/* Learn Workspace */
+.toc-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.toc-btn {
+  text-align: left;
+  padding: var(--space-3);
+  border-radius: var(--radius-pill);
+  border: var(--rule-hair) solid transparent;
+  background-color: transparent;
+  color: var(--color-ink-2);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.toc-btn:hover { background-color: var(--color-paper-2); color: var(--color-ink); }
+.toc-btn.active {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.toc-meta {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.lesson-item {
+  padding: var(--space-5) 0;
+  border-top: var(--rule-hair) solid var(--color-rule);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.lesson-item:first-child { border-top: none; padding-top: 0; }
+
+.lesson-body h2 {
+  font-size: 19px;
+  margin-bottom: var(--space-2);
+}
+
+.lesson-body ul {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-5);
+  color: var(--color-ink-2);
+}
+
+.lesson-body li { margin-bottom: var(--space-1); }
+
+.lesson-formula {
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-paper-2);
+  font-family: var(--font-outlier);
+  font-size: 13.5px;
+  color: var(--color-ink);
+  overflow-x: auto;
+}
+
+.lesson-note {
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  border: var(--rule-hair) solid var(--color-cool);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-cool-soft);
+  font-size: 13.5px;
+  color: var(--color-ink);
+}
+
+.lesson-warn {
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  border: var(--rule-hair) solid var(--color-bad);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-bad-soft);
+  font-size: 13.5px;
+  color: var(--color-ink);
+}
+
+.slide-shot {
+  width: 100%;
+  display: block;
+  border-radius: var(--radius-pill);
+  border: var(--rule-hair) solid var(--color-rule);
+  background-color: var(--color-paper-2);
+  cursor: zoom-in;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+}
+
+.slide-shot-cap {
+  margin-top: var(--space-2);
+  font-size: 12.5px;
+  color: var(--color-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+/* Metric Summary Strip */
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  background-color: var(--color-paper-3);
+  margin-bottom: var(--space-6);
+  overflow: hidden;
+}
+
+.stat-cell {
+  padding: var(--space-4) var(--space-5);
+  border-left: var(--rule-hair) solid var(--color-rule);
+}
+.stat-cell:first-child { border-left: none; }
+
+.stat-num {
+  font-family: var(--font-outlier);
+  font-variant-numeric: tabular-nums;
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--color-accent);
+  line-height: 1.15;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: var(--color-muted);
+  margin-top: var(--space-1);
+}
+
+/* K-Map Grid & Loop Overlay */
+.kmap-stage {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  margin: var(--space-3) auto var(--space-4);
+  user-select: none;
+}
+
+.kmap-grid-wrap {
+  position: relative;
+  display: grid;
+  align-items: stretch;
+  gap: 0;
+}
+
+.kmap-corner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: var(--space-2);
+  font-family: var(--font-outlier);
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--color-muted);
+  border-right: var(--rule-hair) solid var(--color-rule-2);
+  border-bottom: var(--rule-hair) solid var(--color-rule-2);
+}
+
+.kmap-colhdr, .kmap-rowhdr {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-outlier);
+  font-size: 13.5px;
+  color: var(--color-ink-2);
+  padding: var(--space-2);
+}
+
+.kmap-colhdr { border-bottom: var(--rule-hair) solid var(--color-rule-2); }
+.kmap-rowhdr { border-right: var(--rule-hair) solid var(--color-rule-2); }
+
+.kmap-cells-layer {
+  position: relative;
+  display: grid;
+  border-right: var(--rule-hair) solid var(--color-rule-2);
+  border-bottom: var(--rule-hair) solid var(--color-rule-2);
+}
+
+.kmap-cell {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  min-height: 66px;
+  border: var(--rule-hair) solid var(--color-rule);
+  background-color: var(--color-paper-2);
+  color: var(--color-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-outlier);
+  font-size: 24px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+  z-index: 1;
+}
+
+.kmap-cell:hover { background-color: var(--color-accent-soft); }
+.kmap-cell[data-val="0"] { color: var(--color-muted); }
+.kmap-cell[data-val="1"] { color: var(--color-ink); }
+.kmap-cell[data-val="X"] { color: var(--color-cool); }
+.kmap-cell.highlighted { outline: 2px solid var(--color-accent); outline-offset: -3px; z-index: 3; }
+
+.kmap-mindex {
+  position: absolute;
+  top: var(--space-1);
+  left: var(--space-1);
+  font-size: 10.5px;
+  color: var(--color-muted);
+  font-family: var(--font-outlier);
+  background-color: var(--color-paper-2);
+  padding: 0 2px;
+  border-radius: 2px;
+  z-index: 4;
+}
+
+.kmap-epi-star {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
+  font-size: 12px;
+  color: var(--color-accent);
+  font-family: var(--font-outlier);
+  z-index: 4;
+}
+
+.kmap-svg-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+/* Output Equations */
+.expr-box {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-pill);
+  border: var(--rule-hair) solid var(--color-rule);
+  background-color: var(--color-paper-2);
+  font-family: var(--font-outlier);
+  font-size: 16px;
+  color: var(--color-ink);
+  word-break: break-word;
+}
+
+.pi-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-chip);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  background-color: transparent;
+  font-family: var(--font-outlier);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.pi-chip[aria-pressed="true"] {
+  border-color: var(--color-accent);
+}
+
+.pi-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* Data Tables */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.data-table th, .data-table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.data-table th {
+  font-weight: 500;
+  color: var(--color-muted);
+  border-bottom-color: var(--color-rule-2);
+}
+
+.data-table tr.active-row td {
+  background-color: var(--color-accent-soft);
+  color: var(--color-ink);
+}
+
+.table-scroll {
+  overflow-x: auto;
+  max-height: 380px;
+  overflow-y: auto;
+}
+
+/* Number Lab Bit Boxes */
+.bit-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+}
+
+.bit-btn {
+  width: 34px;
+  height: 44px;
+  border-radius: var(--radius-chip);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  background-color: var(--color-paper-2);
+  color: var(--color-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  cursor: pointer;
+  font-family: var(--font-outlier);
+  font-size: 16px;
+  font-weight: 500;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+
+.bit-btn .bidx {
+  font-size: 9px;
+  color: var(--color-muted);
+}
+
+.bit-btn[data-bit="1"] {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background-color: transparent;
+}
+
+.bit-btn.ieee-s { border-color: var(--color-rule-2); }
+.bit-btn.ieee-e { border-color: var(--color-rule-2); }
+.bit-btn.ieee-f { border-color: var(--color-rule-2); }
+.bit-btn.ieee-s[data-bit="1"] { border-color: var(--color-bad); color: var(--color-bad); background-color: transparent; }
+.bit-btn.ieee-e[data-bit="1"] { border-color: var(--color-cool); color: var(--color-cool); background-color: transparent; }
+.bit-btn.ieee-f[data-bit="1"] { border-color: var(--color-ok); color: var(--color-ok); background-color: transparent; }
+
+/* Adder Display */
+.adder-pre {
+  font-family: var(--font-outlier);
+  font-size: 17px;
+  line-height: 1.75;
+  padding: var(--space-4);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule);
+  overflow-x: auto;
+  white-space: pre;
+}
+
+/* CMOS SVG Stage */
+.cmos-stage {
+  background-color: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-pill);
+  padding: var(--space-3);
+  display: grid;
+  place-items: center;
+  min-height: 330px;
+}
+
+.cmos-stage svg {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+}
+
+/* 7-Segment Display */
+.seg-wrap {
+  display: grid;
+  place-items: center;
+  background-color: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-pill);
+  padding: var(--space-5);
+}
+
+.seg-svg { width: 170px; height: 260px; }
+.seg-bar {
+  fill: var(--color-seg-off);
+  transition: fill var(--dur-short) var(--ease-out);
+  cursor: pointer;
+}
+.seg-bar.on {
+  fill: var(--color-seg-on);
+  filter: drop-shadow(0 0 8px var(--color-seg-glow));
+}
+
+/* Quiz */
+.quiz-q {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--color-ink);
+  margin-bottom: var(--space-4);
+  line-height: 1.45;
+}
+
+.quiz-opts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.quiz-opt {
+  text-align: left;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-pill);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  background-color: var(--color-paper-2);
+  color: var(--color-ink);
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+
+.quiz-opt:hover:not(:disabled) { border-color: var(--color-accent); }
+.quiz-opt.correct { border-color: var(--color-ok); background-color: var(--color-ok-soft); }
+.quiz-opt.wrong { border-color: var(--color-bad); background-color: var(--color-bad-soft); }
+.quiz-opt:disabled { cursor: default; }
+
+.quiz-key {
+  font-family: var(--font-outlier);
+  font-size: 12.5px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-chip);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  color: var(--color-muted);
+  flex-shrink: 0;
+  margin-top: 0;
+}
+
+.quiz-explain {
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-pill);
+  border: var(--rule-hair) solid var(--color-ok);
+  background-color: var(--color-ok-soft);
+  font-size: 14.5px;
+}
+
+.quiz-explain.wrong {
+  border-color: var(--color-bad);
+  background-color: var(--color-bad-soft);
+}
+
+/* Lightbox Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background-color: var(--color-scrim);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-5);
+}
+
+.modal.open { display: flex; }
+
+.modal-box {
+  background-color: var(--color-paper-3);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-card);
+  max-width: 1020px;
+  width: 100%;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-head {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.modal-body {
+  padding: var(--space-4);
+  overflow-y: auto;
+  display: grid;
+  place-items: center;
+}
+
+.modal-body img {
+  max-width: 100%;
+  max-height: 74vh;
+  border-radius: var(--radius-pill);
+  border: var(--rule-hair) solid var(--color-rule);
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+  .grid-learn, .grid-kmap, .grid-2, .lesson-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat-cell:nth-child(3) { border-left: none; border-top: var(--rule-hair) solid var(--color-rule); }
+  .stat-cell:nth-child(4) { border-top: var(--rule-hair) solid var(--color-rule); }
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .shell { padding: var(--space-4) var(--space-3) var(--space-12); }
+  .panel { padding: var(--space-4); }
+  .kmap-cell { min-height: 52px; font-size: 20px; }
+  .bit-btn { width: 30px; height: 40px; font-size: 14px; }
+  .grid-4 { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">01</div>
+        <div>
+          <div class="brand-title">Digital Logic Design Studio</div>
+          <div class="brand-sub">CPE KKU: ครบ 4 บท 143 สไลด์</div>
+        </div>
+      </div>
+
+      <nav class="mode-nav" aria-label="Primary workspaces" role="tablist">
+        <button type="button" class="nav-btn" role="tab" data-ws="learn" aria-selected="true">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>บทเรียน</span>
+        </button>
+        <button type="button" class="nav-btn" role="tab" data-ws="kmap" aria-selected="false">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+          <span>K-Map Lab</span>
+        </button>
+        <button type="button" class="nav-btn" role="tab" data-ws="num" aria-selected="false">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/><path d="M18 15l2 2-2 2"/></svg>
+          <span>เลขฐาน &amp; IEEE</span>
+        </button>
+        <button type="button" class="nav-btn" role="tab" data-ws="cmos" aria-selected="false">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"/></svg>
+          <span>CMOS &amp; 7-Seg</span>
+        </button>
+        <button type="button" class="nav-btn" role="tab" data-ws="exam" aria-selected="false">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>ฝึกสอบ</span>
+        </button>
+        <button type="button" class="nav-btn" role="tab" data-ws="slides" aria-selected="false">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg>
+          <span>คลังสไลด์ &amp; Errata</span>
+        </button>
+      </nav>
+
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle color theme">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <span id="theme-label">Graphite</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- 1. LEARN -->
+    <section class="workspace active" id="ws-learn" aria-label="Learn Chapters 1 to 4">
+      <div class="section-head">
+        <div>
+          <h1>Digital Logic Design (บทที่ 1 ถึง 4)</h1>
+          <p>สรุปเนื้อหาครบทั้ง 143 สไลด์พร้อมภาพต้นฉบับและทางลัดเปิดห้องทดลองจริงทุกบท</p>
+        </div>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat-cell"><div class="stat-num">4 บท</div><div class="stat-label">143 สไลด์ต้นฉบับ</div></div>
+        <div class="stat-cell"><div class="stat-num">98 ภาพ</div><div class="stat-label">วงจร, CMOS และ K-Map</div></div>
+        <div class="stat-cell"><div class="stat-num">24 ข้อ</div><div class="stat-label">ฝึกสอบพร้อมคำอธิบาย</div></div>
+        <div class="stat-cell"><div class="stat-num">14 จุด</div><div class="stat-label">Errata ที่ตรวจพบจริง</div></div>
+      </div>
+
+      <div class="grid-learn">
+        <aside class="panel">
+          <div class="panel-title">เลือกบทเรียน</div>
+          <div class="toc-list" id="learn-toc"></div>
+        </aside>
+        <article class="panel" id="learn-content"></article>
+      </div>
+    </section>
+
+    <!-- 2. K-MAP LAB -->
+    <section class="workspace" id="ws-kmap" aria-label="Interactive K-Map Lab">
+      <div class="section-head">
+        <div>
+          <h1>ห้องทดลอง K-Map สด (2 / 3 / 4 ตัวแปร)</h1>
+          <p>คลิกแต่ละช่องเพื่อสลับ 0 → 1 → X ระบบคำนวณ Prime Implicants, Essential PI (1*) และวาดวงกลุ่มรวม Wrap-around ให้ทันที</p>
+        </div>
+        <div class="chip-row">
+          <button type="button" class="btn btn-sm btn-seg kvar-btn" data-vars="2" aria-pressed="false">2-var</button>
+          <button type="button" class="btn btn-sm btn-seg kvar-btn" data-vars="3" aria-pressed="false">3-var</button>
+          <button type="button" class="btn btn-sm btn-seg kvar-btn" data-vars="4" aria-pressed="true">4-var</button>
+          <button type="button" class="btn btn-sm btn-seg kmode-btn" data-mode="SOP" aria-pressed="true">SOP</button>
+          <button type="button" class="btn btn-sm btn-seg kmode-btn" data-mode="POS" aria-pressed="false">POS</button>
+          <button type="button" class="btn btn-sm" id="kmap-toggle-idx">เลข m</button>
+          <button type="button" class="btn btn-sm" id="kmap-rand">สุ่มโจทย์</button>
+          <button type="button" class="btn btn-sm" id="kmap-clear">ล้างค่า</button>
+        </div>
+      </div>
+
+      <div class="chip-row" id="kmap-presets" style="margin-bottom:18px;"></div>
+
+      <div class="grid-kmap">
+        <div class="panel">
+          <div class="panel-title">
+            <span>แผนผัง Karnaugh Map (Gray Code)</span>
+            <span class="pill-stat" id="kmap-cost"></span>
+          </div>
+          <div class="kmap-stage">
+            <div class="kmap-grid-wrap" id="kmap-wrap"></div>
+          </div>
+          <p style="font-size:12.5px; color:var(--color-muted); text-align:center; margin-top:8px;">เครื่องหมาย * คือช่อง minterm ที่ถูกคลุมโดย Essential Prime Implicant เพียงวงเดียว</p>
+          <div style="margin-top:14px;">
+            <div style="font-size:13px; color:var(--color-muted); margin-bottom:6px;">คลิกที่เทอมเพื่อเน้นดูเฉพาะวงนั้น</div>
+            <div class="chip-row" id="kmap-chips"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="ledger-row">
+            <div style="font-size:13px; color:var(--color-muted); margin-bottom:4px;" id="kmap-expr-label">Minimum SOP</div>
+            <div class="expr-box" id="kmap-expr"></div>
+          </div>
+          <div class="ledger-row">
+            <div style="font-size:13px; color:var(--color-muted); margin-bottom:4px;">Canonical Form</div>
+            <div class="mono" style="font-size:13.5px; color:var(--color-ink-2);" id="kmap-canon"></div>
+          </div>
+          <div class="ledger-row">
+            <div style="font-size:13px; color:var(--color-muted); margin-bottom:4px;">Prime Implicants ทั้งหมด (* = Essential)</div>
+            <div class="mono" style="font-size:13.5px; color:var(--color-ink-2);" id="kmap-all-pis"></div>
+          </div>
+          <div class="ledger-row">
+            <div style="font-size:13px; color:var(--color-muted); margin-bottom:6px;">Truth Table (ซิงค์กับ K-Map, คลิกแถวเพื่อสลับค่าได้)</div>
+            <div class="table-scroll">
+              <table class="data-table" id="kmap-tt"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. NUMBER SYSTEMS LAB -->
+    <section class="workspace" id="ws-num" aria-label="Number Systems and IEEE 754 Lab">
+      <div class="section-head">
+        <div>
+          <h1>ห้องทดลองเลขฐาน, 2's Complement &amp; IEEE 754</h1>
+          <p>แปลงเลขฐานสด คลิกพลิกบิต ตรวจจับ Overflow แบบทีละขั้นตอน และถอดรหัส 32-bit Floating-Point</p>
+        </div>
+        <div class="chip-row">
+          <button type="button" class="btn btn-sm btn-seg num-sub-btn" data-sub="conv" aria-pressed="true">แปลงเลขฐาน &amp; พลิกบิต</button>
+          <button type="button" class="btn btn-sm btn-seg num-sub-btn" data-sub="add" aria-pressed="false">บวกลบ 2's Comp</button>
+          <button type="button" class="btn btn-sm btn-seg num-sub-btn" data-sub="ieee" aria-pressed="false">IEEE 754 (32-bit)</button>
+        </div>
+      </div>
+
+      <div class="panel num-pane" id="num-conv">
+        <div class="grid-4" style="margin-bottom:16px;">
+          <div class="field">
+            <label for="conv-width">ขนาดบิต</label>
+            <select id="conv-width" class="select">
+              <option value="4">4-bit</option>
+              <option value="6">6-bit</option>
+              <option value="8" selected>8-bit</option>
+              <option value="12">12-bit</option>
+              <option value="16">16-bit</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="conv-dec-input">Decimal (ฐาน 10)</label>
+            <input id="conv-dec-input" class="input mono" type="number" value="47">
+          </div>
+          <div class="field">
+            <label for="conv-hex-input">Hexadecimal (ฐาน 16)</label>
+            <input id="conv-hex-input" class="input mono" type="text" value="2F">
+          </div>
+          <div class="field">
+            <label for="conv-oct-input">Octal (ฐาน 8)</label>
+            <input id="conv-oct-input" class="input mono" type="text" value="57">
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:14px;">
+          <label for="conv-bin-input">Binary (ฐาน 2, คลิกกล่องบิตด้านล่างเพื่อพลิกค่าได้)</label>
+          <input id="conv-bin-input" class="input mono" type="text" value="00101111">
+        </div>
+        <div class="bit-row" id="conv-bits-row"></div>
+        <div class="grid-4" style="margin-top:20px; border-top:var(--rule-hair) solid var(--color-rule); padding-top:16px;">
+          <div><div style="font-size:12.5px; color:var(--color-muted);">Unsigned</div><div class="mono" style="font-size:20px;" id="conv-unsigned"></div></div>
+          <div><div style="font-size:12.5px; color:var(--color-muted);">Signed-Magnitude</div><div class="mono" style="font-size:20px;" id="conv-sm"></div></div>
+          <div><div style="font-size:12.5px; color:var(--color-muted);">1's Complement</div><div class="mono" style="font-size:20px;" id="conv-1c"></div></div>
+          <div><div style="font-size:12.5px; color:var(--color-muted);">2's Complement</div><div class="mono" style="font-size:20px; color:var(--color-accent);" id="conv-2c"></div></div>
+        </div>
+        <div class="ledger-row" style="margin-top:14px;">
+          <div style="font-size:13px; color:var(--color-muted);">Sign Extension (คัดลอก MSB)</div>
+          <div class="mono" style="font-size:14.5px; margin-top:4px;" id="conv-ext"></div>
+        </div>
+        <div class="ledger-row">
+          <div style="font-size:13px; color:var(--color-muted);">BCD Encoding</div>
+          <div class="mono" style="font-size:14.5px; margin-top:4px;" id="conv-bcd"></div>
+        </div>
+      </div>
+
+      <div class="panel num-pane" id="num-add" style="display:none;">
+        <div class="chip-row" style="margin-bottom:14px;">
+          <span style="font-size:13px; color:var(--color-muted);">ตัวอย่างจากสไลด์</span>
+          <button type="button" class="btn btn-sm add-preset" data-bits="4" data-op="-" data-a="7" data-b="5">Ch2 S19: 7 − 5</button>
+          <button type="button" class="btn btn-sm add-preset" data-bits="4" data-op="+" data-a="5" data-b="4">Ch2 S20: 5 + 4 (OVF)</button>
+          <button type="button" class="btn btn-sm add-preset" data-bits="4" data-op="+" data-a="-5" data-b="-4">Ch2 S20: −5 + (−4) (OVF)</button>
+          <button type="button" class="btn btn-sm add-preset" data-bits="6" data-op="-" data-a="-11" data-b="24">Ch2 S26a: −11 − 24</button>
+          <button type="button" class="btn btn-sm add-preset" data-bits="6" data-op="-" data-a="16" data-b="-28">Ch2 S26b: 16 − (−28)</button>
+        </div>
+        <div class="grid-4" style="margin-bottom:16px;">
+          <div class="field">
+            <label for="add-width">ขนาดบิต</label>
+            <select id="add-width" class="select">
+              <option value="4" selected>4-bit [-8, +7]</option>
+              <option value="6">6-bit [-32, +31]</option>
+              <option value="8">8-bit [-128, +127]</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="add-a">ตัวตั้ง A (ฐาน 10)</label>
+            <input id="add-a" class="input mono" type="number" value="7">
+          </div>
+          <div class="field">
+            <label for="add-op">การดำเนินการ</label>
+            <select id="add-op" class="select">
+              <option value="+">บวก (+)</option>
+              <option value="-" selected>ลบ (−)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="add-b">ตัวบวก/ลบ B (ฐาน 10)</label>
+            <input id="add-b" class="input mono" type="number" value="5">
+          </div>
+        </div>
+        <div style="margin-bottom:12px;">
+          <span class="pill-stat pill-ok" id="add-ovf-badge"></span>
+        </div>
+        <pre class="adder-pre" id="add-out"></pre>
+      </div>
+
+      <div class="panel num-pane" id="num-ieee" style="display:none;">
+        <div class="chip-row" style="margin-bottom:14px;">
+          <button type="button" class="btn btn-sm ieee-preset" data-val="-0.75">Ch2 S34: −0.75</button>
+          <button type="button" class="btn btn-sm ieee-preset" data-val="3.5">+3.5</button>
+          <button type="button" class="btn btn-sm ieee-preset" data-val="12.25">+12.25</button>
+          <button type="button" class="btn btn-sm ieee-preset" data-val="0.1">+0.1 (rounding)</button>
+          <button type="button" class="btn btn-sm ieee-preset" data-val="0">0.0</button>
+        </div>
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="field">
+            <label for="ieee-dec">ค่าทศนิยม (Decimal)</label>
+            <input id="ieee-dec" class="input mono" type="number" step="any" value="-0.75">
+          </div>
+          <div class="field">
+            <label>Hex Representation</label>
+            <div class="expr-box" id="ieee-hex"></div>
+          </div>
+        </div>
+        <div class="chip-row" style="margin-bottom:6px; font-size:12.5px; color:var(--color-muted);">
+          <span class="pill-stat pill-bad">Bit 31: Sign</span>
+          <span class="pill-stat pill-cool">Bits 30 to 23: Exponent (bias +127)</span>
+          <span class="pill-stat pill-ok">Bits 22 to 0: Fraction (23 bits)</span>
+        </div>
+        <div class="bit-row" id="ieee-bits"></div>
+        <div class="grid-2" style="margin-top:18px; border-top:var(--rule-hair) solid var(--color-rule); padding-top:14px;">
+          <div class="ledger-row" style="border-top:none; padding-top:0;">
+            <div style="font-size:12.5px; color:var(--color-muted);">Sign (S)</div>
+            <div class="mono" id="ieee-sign-info"></div>
+          </div>
+          <div class="ledger-row" style="border-top:none; padding-top:0;">
+            <div style="font-size:12.5px; color:var(--color-muted);">Exponent (E)</div>
+            <div class="mono" id="ieee-exp-info"></div>
+          </div>
+        </div>
+        <div class="ledger-row">
+          <div style="font-size:12.5px; color:var(--color-muted);">Fraction (Mantissa)</div>
+          <div class="mono" id="ieee-frac-info"></div>
+        </div>
+        <div class="ledger-row">
+          <div style="font-size:12.5px; color:var(--color-muted);">สูตรถอดค่า</div>
+          <div class="expr-box" style="margin-top:4px; font-size:14.5px;" id="ieee-formula"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CMOS, BOOLEAN EVALUATOR & 7-SEG -->
+    <section class="workspace" id="ws-cmos" aria-label="CMOS, Boolean Parser and 7-Segment Lab">
+      <div class="section-head">
+        <div>
+          <h1>ห้องทดลอง CMOS, สมการบูลีน &amp; 7-Segment</h1>
+          <p>จำลองการนำกระแสของ PMOS/NMOS แปลงสมการบูลีนเป็น Truth Table และกดดูเลข BCD → 7-Segment สด</p>
+        </div>
+        <div class="chip-row">
+          <button type="button" class="btn btn-sm btn-seg cmos-sub-btn" data-sub="cmos" aria-pressed="true">CMOS Simulator</button>
+          <button type="button" class="btn btn-sm btn-seg cmos-sub-btn" data-sub="expr" aria-pressed="false">แปลงสมการบูลีน</button>
+          <button type="button" class="btn btn-sm btn-seg cmos-sub-btn" data-sub="seg" aria-pressed="false">7-Segment (Ch1)</button>
+        </div>
+      </div>
+
+      <div class="cmos-pane" id="cmos-cmos">
+        <div class="grid-kmap">
+          <div class="panel">
+            <div class="panel-title">
+              <div class="chip-row">
+                <select id="cmos-gate-sel" class="select" aria-label="Select CMOS gate">
+                  <option value="NOT">Inverter (NOT)</option>
+                  <option value="NAND2" selected>2-input NAND</option>
+                  <option value="NOR2">2-input NOR</option>
+                  <option value="NOR3">3-input NOR (Practice S23)</option>
+                  <option value="AND2">2-input AND (NAND + NOT)</option>
+                  <option value="OR2">2-input OR (NOR + NOT)</option>
+                </select>
+              </div>
+              <span class="pill-stat" id="cmos-out-badge"></span>
+            </div>
+            <div class="chip-row" style="margin-bottom:12px;">
+              <button type="button" class="btn btn-sm btn-seg" id="cmos-btn-a" aria-pressed="false">A = 0</button>
+              <button type="button" class="btn btn-sm btn-seg" id="cmos-btn-b" aria-pressed="true">B = 1</button>
+              <button type="button" class="btn btn-sm btn-seg" id="cmos-btn-c" aria-pressed="false">C = 0</button>
+            </div>
+            <div class="cmos-stage" id="cmos-stage"></div>
+            <p style="margin-top:10px; font-size:13.5px; color:var(--color-muted);" id="cmos-desc"></p>
+          </div>
+          <div class="panel">
+            <div class="panel-title">Truth Table ของเกตที่เลือก</div>
+            <table class="data-table" id="cmos-tt"></table>
+            <div class="lesson-note" style="margin-top:16px;">
+              เคล็ดลับจำ CMOS: <strong>ด้านล่าง (NMOS)</strong> นำกระแสเมื่อ Gate = 1 ส่วน <strong>ด้านบน (PMOS)</strong> นำกระแสเมื่อ Gate = 0 และโครงสร้างอนุกรม↔ขนานของบนกับล่างจะสลับกันเสมอ
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cmos-pane" id="cmos-expr" style="display:none;">
+        <div class="panel">
+          <div class="chip-row" style="margin-bottom:12px;">
+            <span style="font-size:13px; color:var(--color-muted);">ตัวอย่างจากสไลด์</span>
+            <button type="button" class="btn btn-sm expr-preset" data-expr="A'B + AB'">XOR</button>
+            <button type="button" class="btn btn-sm expr-preset" data-expr="(A+B)(A+C)">Ch3 Ex1</button>
+            <button type="button" class="btn btn-sm expr-preset" data-expr="XY' + YZ + X'Y'Z'">Ch3 Ex4</button>
+            <button type="button" class="btn btn-sm expr-preset" data-expr="a'c'd + a'cd' + bc">Ch3 Ex6</button>
+            <button type="button" class="btn btn-sm expr-preset" data-expr="AB + A'C + BC">Consensus T12</button>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+            <input id="expr-input" class="input mono" style="flex:1; min-width:240px;" type="text" value="XY' + YZ + X'Y'Z'" aria-label="Boolean expression">
+            <button type="button" class="btn btn-primary" id="expr-run">คำนวณ</button>
+            <button type="button" class="btn" id="expr-send-kmap">ส่งไป K-Map Lab</button>
+          </div>
+          <p id="expr-error" style="color:var(--color-bad); font-size:13.5px; min-height:20px;"></p>
+          <div class="grid-2" style="margin-top:10px;">
+            <div>
+              <div class="ledger-row" style="border-top:none; padding-top:0;">
+                <div style="font-size:12.5px; color:var(--color-muted);">Canonical SOP</div>
+                <div class="mono" id="expr-sop"></div>
+              </div>
+              <div class="ledger-row">
+                <div style="font-size:12.5px; color:var(--color-muted);">Canonical POS</div>
+                <div class="mono" id="expr-pos"></div>
+              </div>
+              <div class="ledger-row">
+                <div style="font-size:12.5px; color:var(--color-muted);">Minimum SOP (QM Solver)</div>
+                <div class="expr-box" id="expr-min"></div>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table" id="expr-tt"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cmos-pane" id="cmos-seg" style="display:none;">
+        <div class="grid-kmap">
+          <div class="panel">
+            <div class="panel-title">
+              <span>BCD → 7-Segment Display (Ch 1 S10, S11)</span>
+              <span class="pill-stat mono" id="seg-wxyz"></span>
+            </div>
+            <div class="seg-wrap">
+              <svg class="seg-svg" viewBox="0 0 160 250" aria-label="7 segment display">
+                <polygon id="seg-bar-a" class="seg-bar" points="32,16 128,16 118,30 42,30"></polygon>
+                <polygon id="seg-bar-b" class="seg-bar" points="132,22 144,34 140,116 126,108 122,36"></polygon>
+                <polygon id="seg-bar-c" class="seg-bar" points="126,134 140,126 136,210 122,220 116,204"></polygon>
+                <polygon id="seg-bar-d" class="seg-bar" points="28,224 118,224 110,208 40,208"></polygon>
+                <polygon id="seg-bar-e" class="seg-bar" points="18,126 32,134 28,204 16,218 14,210"></polygon>
+                <polygon id="seg-bar-f" class="seg-bar" points="22,22 36,36 32,108 18,116 20,34"></polygon>
+                <polygon id="seg-bar-g" class="seg-bar" points="28,120 42,110 118,110 130,120 116,130 40,130"></polygon>
+              </svg>
+            </div>
+            <div class="chip-row" style="margin-top:14px; font-size:13.5px;">
+              <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;"><input type="checkbox" id="seg-alt6"> เลข 6 เปิดขีด a</label>
+              <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;"><input type="checkbox" id="seg-alt7"> เลข 7 เปิดขีด f</label>
+              <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;"><input type="checkbox" id="seg-alt9"> เลข 9 เปิดขีด d</label>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">เลือกค่าอินพุต BCD (0 ถึง 15)</div>
+            <div class="chip-row" id="seg-digits" style="margin-bottom:18px;"></div>
+            <div style="font-size:13px; color:var(--color-muted); margin-bottom:8px;">สถานะขีด a ถึง g (คลิกเพื่อส่งขีดนั้นไปลดรูปใน K-Map Lab!)</div>
+            <div class="chip-row" id="seg-bits-table"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EXAM TRAINER -->
+    <section class="workspace" id="ws-exam" aria-label="Exam Trainer Quiz">
+      <div class="section-head">
+        <div>
+          <h1>ฝึกสอบ DLD (24 ข้อ ครบทั้ง 4 บท)</h1>
+          <p>คัดจากแนวข้อสอบ จุดกับดักในสไลด์ และ Errata จริง พร้อมเฉลยละเอียดและบันทึกคะแนนอัตโนมัติ</p>
+        </div>
+        <button type="button" class="btn btn-sm" id="quiz-reset">ล้างคะแนน</button>
+      </div>
+
+      <div class="stat-strip" style="grid-template-columns:repeat(3, minmax(0, 1fr));">
+        <div class="stat-cell"><div class="stat-num" id="quiz-stat-answered">0 / 24</div><div class="stat-label">ทำไปแล้ว</div></div>
+        <div class="stat-cell"><div class="stat-num" id="quiz-stat-correct">0 ข้อ</div><div class="stat-label">ตอบถูก</div></div>
+        <div class="stat-cell"><div class="stat-num" id="quiz-stat-pct">0%</div><div class="stat-label">ความแม่นยำ</div></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <div class="chip-row">
+            <button type="button" class="btn btn-sm btn-seg qfilt-btn" data-f="0" aria-pressed="true">ทั้งหมด</button>
+            <button type="button" class="btn btn-sm btn-seg qfilt-btn" data-f="1" aria-pressed="false">บท 1</button>
+            <button type="button" class="btn btn-sm btn-seg qfilt-btn" data-f="2" aria-pressed="false">บท 2</button>
+            <button type="button" class="btn btn-sm btn-seg qfilt-btn" data-f="3" aria-pressed="false">บท 3</button>
+            <button type="button" class="btn btn-sm btn-seg qfilt-btn" data-f="4" aria-pressed="false">บท 4</button>
+            <button type="button" class="btn btn-sm btn-seg qfilt-btn" data-f="99" aria-pressed="false">ทบทวนข้อที่ผิด</button>
+          </div>
+          <span class="pill-stat mono" id="quiz-counter"></span>
+        </div>
+
+        <div id="quiz-box"></div>
+
+        <div style="display:flex; justify-content:space-between; margin-top:20px; padding-top:14px; border-top:var(--rule-hair) solid var(--color-rule);">
+          <button type="button" class="btn" id="quiz-prev">ข้อก่อนหน้า</button>
+          <button type="button" class="btn btn-primary" id="quiz-next">ข้อถัดไป</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SLIDES & ERRATA -->
+    <section class="workspace" id="ws-slides" aria-label="Slide Browser and Verified Errata">
+      <div class="section-head">
+        <div>
+          <h1>คลังสไลด์ 98 ภาพ &amp; Errata สไลด์ต้นฉบับ</h1>
+          <p>ตรวจสอบจุดพิมพ์ผิดทั้ง 14 รายการใน PDF ต้นฉบับ และค้นหาสไลด์สำคัญทุกบทแบบขยายเต็มจอได้</p>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:24px;">
+        <div class="panel-title">ตารางรวมจุดพิมพ์ผิดที่ตรวจพบจริงในสไลด์ (Verified Errata: 14 รายการ)</div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr><th>ตำแหน่ง</th><th>ข้อความในสไลด์</th><th>ค่าที่ถูกต้อง</th><th>ตรวจสอบภาพ</th></tr>
+            </thead>
+            <tbody id="errata-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <div class="chip-row">
+            <button type="button" class="btn btn-sm btn-seg sfilt-btn" data-ch="0" aria-pressed="true">ทั้งหมด</button>
+            <button type="button" class="btn btn-sm btn-seg sfilt-btn" data-ch="1" aria-pressed="false">Ch 1</button>
+            <button type="button" class="btn btn-sm btn-seg sfilt-btn" data-ch="2" aria-pressed="false">Ch 2</button>
+            <button type="button" class="btn btn-sm btn-seg sfilt-btn" data-ch="3" aria-pressed="false">Ch 3</button>
+            <button type="button" class="btn btn-sm btn-seg sfilt-btn" data-ch="4" aria-pressed="false">Ch 4</button>
+          </div>
+          <span class="pill-stat" id="slide-count"></span>
+        </div>
+        <div style="margin-bottom:14px;">
+          <input id="slide-search" class="input" style="width:100%; max-width:420px;" type="search" placeholder="ค้นหาชื่อสไลด์ หรือ เช่น Ch4 S14, CMOS, IEEE..." aria-label="Search slides">
+        </div>
+        <div class="grid-slides" id="slides-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="slide-modal" role="dialog" aria-modal="true" aria-label="Slide preview">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span style="font-size:14.5px; font-weight:500; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" id="modal-title"></span>
+        <div class="chip-row">
+          <button type="button" class="btn btn-sm" id="modal-prev">ก่อนหน้า</button>
+          <button type="button" class="btn btn-sm" id="modal-next">ถัดไป</button>
+          <button type="button" class="btn btn-sm" id="modal-close">ปิด</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <img id="modal-img" src="assets/DLD_Ch1_S003.png" alt="Slide preview">
+      </div>
+    </div>
+  </div>
+
+  <script>
+window.DLD_DATA = {"chapters": [{"id": 1, "code": "Ch 1", "title": "Introduction to Digital Logic Design", "thai": "บทนำสู่การออกแบบลอจิกดิจิทัล", "slidesCount": 12, "summary": "พื้นฐาน Design-Implementation-Debug, Digital vs Analog, Positive/Negative Logic, ช่วงแรงดัน, Combinational vs Sequential, Truth Table และ Don't Care บน 7-Segment", "items": [{"title": "กระบวนการออกแบบ 3 ขั้นตอน (S3)", "bullets": ["Design: กำหนดฟังก์ชัน ข้อจำกัด (Speed, Area, Cost) แปลงบล็อกนามธรรมเป็นรูปธรรม", "Implementation: ประกอบชิ้นส่วนพื้นฐาน (Primitives) ด้วยการเดินสาย เลือกทางเลือกที่ดีที่สุด", "Debug: วิเคราะห์จุดเสีย (Design / Composition / Component flaws) และออกแบบให้ดีบักง่าย"], "slide": "assets/DLD_Ch1_S003.png", "cap": "Ch 1 Slide 3 — The Process of Design"}, {"title": "Digital vs Analog & Positive/Negative Logic (S4–S6)", "bullets": ["Digital: รับค่าแยกจากกัน (Discrete) เช่น +5V / -5V ทนสัญญาณรบกวนสูง", "Analog: เปลี่ยนแปลงต่อเนื่อง (Continuous) ในช่วงกว้าง", "Positive Logic (Active-High): แรงดันสูง = 1, ต่ำ = 0 | Negative Logic (Active-Low): แรงดันสูง = 0, ต่ำ = 1"], "slide": "assets/DLD_Ch1_S004.png", "cap": "Ch 1 Slide 4 — Digital vs Analog"}, {"title": "เลขฐานสอง บิต และช่วงแรงดันต้องห้าม (S7)", "bullets": ["คอมพิวเตอร์ใช้ฐานสอง (0 และ 1) — n บิต เก็บได้ 2^n สถานะ", "ช่วงแรงดันตัวอย่าง: 0–0.5V = '0', 0.5–2.4V = Illegal, 2.4–2.9V = '1'", "มีช่วง Illegal เพื่อกันสัญญาณรบกวน (Noise Margin)"], "formula": "2 bits → 4 states | 3 bits → 8 states | n bits → 2ⁿ states", "slide": "assets/DLD_Ch1_S007.png", "cap": "Ch 1 Slide 7 — Voltage Margins"}, {"title": "Combinational vs Sequential Logic (S8–S9)", "bullets": ["Combinational Logic: เอาต์พุตขึ้นกับอินพุตปัจจุบันเท่านั้น (ไม่มี Feedback)", "Sequential Logic: เอาต์พุตขึ้นกับอินพุตปัจจุบัน + อดีต (มี Feedback จำค่า Old A)", "Truth Table สำหรับ n อินพุต จะมี 2^n แถวเสมอ"], "note": "จุดตัดสินใจออกสอบ: 'เส้นป้อนกลับ (Feedback)' คือตัวแยก Combinational ออกจาก Sequential", "slide": "assets/DLD_Ch1_S008.png", "cap": "Ch 1 Slide 8 — Combinational vs Sequential"}, {"title": "Don't Care Condition (X) บน 7-Segment (S10–S12)", "bullets": ["BCD 1010–1111 (ค่า 10–15) ไม่เกิดขึ้นจริง → เอาต์พุตทุกขีดเป็น X", "เลข 6 (ขีด a), เลข 7 (ขีด f), เลข 9 (ขีด d) ยอมรับได้ทั้งเปิดและปิด → ใส่ X", "ขั้นตอนออกแบบระบบ Combinational: Represent → Formalise → Simplify → Implement"], "action": {"label": "เปิด 7-Segment Simulator", "goto": "cmos", "sub": "seg"}, "slide": "assets/DLD_Ch1_S010.png", "cap": "Ch 1 Slide 10 — 7-Segment Alternatives"}]}, {"id": 2, "code": "Ch 2", "title": "Number Systems", "thai": "ระบบตัวเลขและรหัสข้อมูล", "slidesCount": 35, "summary": "เลขฐาน r, การแปลงฐาน, Signed/1's/2's Complement, Sign Extension, Overflow, BCD 4 แบบ, Hexadecimal, Fixed-Point และ IEEE 754 32-bit Floating-Point", "items": [{"title": "ระบบเลขฐาน r และตาราง 0–15 (S3–S6)", "bullets": ["Unsigned n บิต เก็บได้ 2^n ค่า ช่วง 0 ถึง 2^n − 1", "Binary↔Octal จัดกลุ่มละ 3 บิตจากขวา | Binary↔Hex จัดกลุ่มละ 4 บิตจากขวา", "บวกฐานสองเหมือนฐานสิบ: 1+1 = 0 ทด 1 (carry)"], "formula": "N = aₙ₋₁rⁿ⁻¹ + ... + a₁r¹ + a₀r⁰", "slide": "assets/DLD_Ch2_S004.png", "cap": "Ch 2 Slide 4 — First 16 Integers"}, {"title": "การแปลงเลขฐาน (S7–S10)", "bullets": ["To Decimal: กระจายค่าประจำหลัก (เช่น 2EA₁₆ = 2×256 + 14×16 + 10 = 746)", "From Decimal: หารสั้นซ้ำๆ แล้วอ่านเศษล่างขึ้นบน (46₁₀ = 101110₂, 746₁₀ = 1352₈)", "วิธีลบด้วยกำลังของ 2: 47 = 32 + 8 + 4 + 2 + 1 = 000000101111₂ (12 บิต)"], "action": {"label": "ลองแปลงเลขฐานสด", "goto": "num", "sub": "conv"}, "slide": "assets/DLD_Ch2_S009.png", "cap": "Ch 2 Slide 9 — Short Division Examples"}, {"title": "Signed Numbers & ทำไมต้อง Two's Complement (S12–S18)", "bullets": ["Signed-Magnitude และ 1's Complement มี 0 สองแบบ (+0, -0) และวงจรบวกลบซับซ้อน", "2's Complement: หาขนาดบวก → กลับทุกบิต (1's comp) → บวก 1", "ช่วง 2's Complement ขนาด n บิต: −2^(n−1) ถึง +2^(n−1) − 1 (ไม่มี −0)"], "formula": "4-bit 2's Comp: [-8, +7] | 6-bit: [-32, +31] | 8-bit: [-128, +127]", "slide": "assets/DLD_Ch2_S017.png", "cap": "Ch 2 Slide 17 — Two's Complement Steps"}, {"title": "บวกลบ, Sign Extension และ Overflow (S19–S26)", "bullets": ["a − b = a + (−b) โดยใช้ 2's comp และตัด carry out ของ MSB ทิ้งเสมอ", "Sign Extension: คัดลอก MSB เติมซ้าย (ห้ามเติม 0 กับเลขลบ!)", "Overflow: (1) เครื่องหมายตัวตั้งเหมือนกันแต่ผลต่าง (2) Carry เข้า MSB ≠ Carry ออก MSB"], "warn": "Errata Ch2 S26: ข้อ a ค่าจริงคือ -11 − (+24) = -35 (สไลด์พิมพ์ 100111 ขาด +1 และเขียน -(+3)); ข้อ b ขาด +1 บนบรรทัดกลาง แต่คำตอบ Overflow ทั้งคู่ถูกต้อง", "action": {"label": "เปิดเครื่องจำลอง 2's Comp", "goto": "num", "sub": "add"}, "slide": "assets/DLD_Ch2_S024.png", "cap": "Ch 2 Slide 24 — Overflow Rules"}, {"title": "BCD, Hexadecimal และ Fixed-Point (S27–S32)", "bullets": ["BCD 8421 / 5421 / Excess-3 / 2-of-5 แทนเลขฐานสิบทีละหลัก", "Hex Grouping (S31): 011|1010|1000|1111|0100|1101|0111 = 3A8F4D7₁₆", "Fixed-Point (S32): จัด binary point ให้ตรงกันแล้วบวก 2's comp ได้ตามปกติ"], "warn": "Errata Ch2 S29: ข้อ a พิมพ์โจทย์ผิดเป็น BCD 2421 แต่เฉลย 87 คือ BCD 8421", "slide": "assets/DLD_Ch2_S031.png", "cap": "Ch 2 Slide 31 — Binary to Hexadecimal"}, {"title": "IEEE 754 Single-Precision 32-bit (S33–S35)", "bullets": ["แบ่ง 32 บิตเป็น Sign (1 บิต) | Exponent biased +127 (8 บิต) | Fraction (23 บิต)", "ตัวอย่าง S34: 1 | 01111110 (126) | 1000... (0.5) → −1.5 × 2^(−1) = −0.75", "การบวก Floating-Point ต้อง Align Exponent ก่อนเสมอ"], "formula": "Normal (1≤E≤254): N = (−1)ˢ × 1.frac × 2^(E−127) | E=0: (−1)ˢ × 0.frac × 2^(−126)", "warn": "Errata Ch2 S34: สไลด์พิมพ์เลขยกกำลังสลับเป็น 2^(127−126) ที่ถูกคือ 2^(126−127) = 2^(−1)", "action": {"label": "ลองปรับ 32 บิต IEEE 754", "goto": "num", "sub": "ieee"}, "slide": "assets/DLD_Ch2_S034.png", "cap": "Ch 2 Slide 34 — IEEE 754 Example"}]}, {"id": 3, "code": "Ch 3", "title": "Switching Algebra and Logic Circuit", "thai": "พีชคณิตบูลีนและวงจรลอจิก", "slidesCount": 66, "summary": "George Boole & Claude Shannon, CMOS (NMOS/PMOS), เกต 7 ชนิด, Logical Completeness, ทฤษฎีบท T1–T12, DeMorgan (NAND/NOR), SOP/POS, Ex 1–7 และ TTL Package Count", "items": [{"title": "MOS Transistor & CMOS Pull-Up / Pull-Down (S6–S10)", "bullets": ["PMOS (ต่อ +VDD ด้านบน): นำกระแสเมื่อ Gate = 0 (Pull-UP)", "NMOS (ต่อ GND ด้านล่าง): นำกระแสเมื่อ Gate = 1 (Pull-DOWN)", "กฎเหล็ก CMOS: เอาต์พุตต้องต่อกับ +VDD หรือ GND อย่างใดอย่างหนึ่งเท่านั้น"], "action": {"label": "เปิด CMOS Simulator", "goto": "cmos", "sub": "cmos"}, "slide": "assets/DLD_Ch3_S009.png", "cap": "Ch 3 Slide 9 — CMOS Design Rule"}, {"title": "ลอจิกเกต 7 ชนิด & การสร้าง CMOS (S11–S23)", "bullets": ["เกตครบ: AND, OR, NOT, NAND, NOR, XOR (ต่าง=1), XNOR (เหมือน=1)", "NAND: PMOS ขนาน / NMOS อนุกรม | NOR: PMOS อนุกรม / NMOS ขนาน", "Practice S23 (3-input NOR): PMOS 3 ตัวอนุกรมบน + NMOS 3 ตัวขนานล่าง"], "slide": "assets/DLD_Ch3_S020.png", "cap": "Ch 3 Slide 20 — CMOS NAND Gate"}, {"title": "Logical Completeness & ทฤษฎีบท T1–T12 (S24–S31, S65–S66)", "bullets": ["สร้าง Truth Table ใดๆ ได้ด้วยแค่ AND, OR, NOT (Logical Completeness)", "ลำดับดำเนินการ: วงเล็บ → NOT → AND → OR", "T8 (x+y)(x+z)=x+yz | T9 x+xy=x | T10 xy+xy'=x | T11 x+x'y=x+y | T12 xy+x'z+yz=xy+x'z"], "formula": "Duality Principle: สลับ 0 ↔ 1 และ AND ↔ OR สมการยังคงเป็นจริง!", "slide": "assets/DLD_Ch3_S029.png", "cap": "Ch 3 Slide 29 — 2- and 3-Variable Theorems"}, {"title": "DeMorgan & Bubble Pushing (S38–S42)", "bullets": ["ผ่าบาร์เปลี่ยนเครื่องหมาย: (x+y)' = x'y' และ (xy)' = x'+y'", "AND-OR แปลงเป็น NAND-NAND ได้ทันที | OR-AND แปลงเป็น NOR-NOR ได้ทันที"], "slide": "assets/DLD_Ch3_S041.png", "cap": "Ch 3 Slide 41 — AND-OR to NAND-NAND"}, {"title": "SOP / POS & ตัวอย่าง Ex 2–7 (S43–S60)", "bullets": ["SOP (Minterm): เอาแถว 1, ตัวแปร 0 ใส่ ' แล้ว OR | POS (Maxterm): เอาแถว 0, ตัวแปร 1 ใส่ ' แล้ว AND", "Ex 7 (S60): f = y'(w'+x'z)+y(xz+wz') สร้างด้วย 2-in NAND 8 เกต — ต่อ w ตรงๆ เพราะ (w·(x'z)')' = w'+x'z!"], "warn": "Errata Ch3: S52 ขาด prime หลัง (a'b+ab'); S55–56 โจทย์พิมพ์ v แต่เฉลยใช้ y, z'; S58 พิมพ์ (c+d') ที่ถูกคือ (c+a')", "action": {"label": "ลองแปลงสมการบูลีนสด", "goto": "cmos", "sub": "expr"}, "slide": "assets/DLD_Ch3_S060.png", "cap": "Ch 3 Slide 60 — Ex 7 All-NAND Circuit"}, {"title": "การลดรูป & TTL Package Count (S61–S64)", "bullets": ["เป้าหมาย: ลด literals (fan-in), ลดจำนวนเกต/แพ็กเกจ IC, ลดจำนวนชั้น (delay)", "Z1 (Two-level SOP): 3 pkgs | Z2 (Multi-level, fan-in ≤ 2): 3 pkgs | Z3 (AB⊕C): 2 pkgs!"], "slide": "assets/DLD_Ch3_S064.png", "cap": "Ch 3 Slide 64 — TTL Package Comparison"}]}, {"id": 4, "code": "Ch 4", "title": "Simplification Techniques (Karnaugh Map)", "thai": "เทคนิคการลดรูปด้วยแผนผังคาร์โนห์", "slidesCount": 30, "summary": "K-Map 2–6 ตัวแปร (Gray Code), Wrap-around, กับดัก Don't be greedy!, Don't Care, PI/EPI, POS จาก f', Multiple Output Gate Sharing และ Example 1–9", "items": [{"title": "โครงสร้าง Gray Code & Wrap-around (S5–S8)", "bullets": ["เรียงหัวตารางแบบ Gray Code: 00 → 01 → 11 → 10 (ต่างกัน 1 บิตทุกช่องติดกัน)", "วงขนาด 2^k ช่อง เหลือ n − k ตัวแปร | ขอบซ้าย↔ขวา, บน↔ล่าง และ 4 มุมติดกัน!"], "action": {"label": "เปิด K-Map Lab สด", "goto": "kmap"}, "slide": "assets/DLD_Ch4_S008.png", "cap": "Ch 4 Slide 8 — K-Map Adjacencies"}, {"title": "Example 1–2 & กับดัก Don't be greedy! (S9–S14)", "bullets": ["Ex 1: Σm(0,2,4,6,7,8,9,11,12,14) → a'd' + bd' + a'bc + ab'd + c'd'", "S13: K-Map เดียวกันอาจมีคำตอบที่ถูกต้องเท่าเทียมกันหลายแบบ", "S14 (Don't be greedy!): วงก้อน 4 ตรงกลางก่อนได้ 5 เทอม แต่ไม่วงกลางได้แค่ 4 เทอม!"], "slide": "assets/DLD_Ch4_S014.png", "cap": "Ch 4 Slide 14 — Don't Be Greedy Trap"}, {"title": "Don't Care & PI / EPI (S15–S18)", "bullets": ["Ex 3: ใช้ X(5), X(15) ขยายวง → a'c'd + bd + ab'c (ปล่อย X(8) ทิ้ง)", "PI = วงใหญ่สุดที่เป็นไปได้ | EPI = PI ที่มีช่อง 1* ถูกคลุมเพียงวงเดียว (ต้องเลือกเสมอ!)", "Ex 4: EPI คือ w'x, x'y → คำตอบต่ำสุด w'x + x'y + wy'z"], "slide": "assets/DLD_Ch4_S018.png", "cap": "Ch 4 Slide 18 — Ex 4 PI & EPI"}, {"title": "การหา POS จาก f' — Example 5 (S19)", "bullets": ["วงเลข 0 (หรือสร้าง K-Map ของ f') อ่านรูป SOP แล้ว invert ทั้งสมการด้วย DeMorgan", "f' = ac' + a'c + abd (= bcd) → f = (a'+c)(a+c')(a'+b'+d') หรือ (b'+c'+d')"], "warn": "Errata Ch4 S19: ฝั่ง SOP สไลด์พิมพ์เทอมแรกเป็น a'c ที่ถูกต้องคือ a'c'", "slide": "assets/DLD_Ch4_S019.png", "cap": "Ch 4 Slide 19 — Ex 5 SOP vs POS"}, {"title": "5-var & 6-var K-Map (S23–S25)", "bullets": ["5-var: แผ่น 4×4 สองแผ่น (A=0, A=1) ซ้อนกัน ตำแหน่งเดียวกันติดกัน", "6-var: แผ่น 4×4 สี่แผ่น เรียงตาม Gray Code ของ AB (00, 01, 11, 10)"], "warn": "Errata Ch4 S24: วงสีน้ำเงิน (BC=10, DE=11) สไลด์พิมพ์ BCD'E ที่ถูกต้องคือ BC'DE", "slide": "assets/DLD_Ch4_S024.png", "cap": "Ch 4 Slide 24 — 5-Variable K-Map"}, {"title": "Multiple Output Problems — Ex 6–9 (S20–S22, S26–S30)", "bullets": ["Ex 7: แชร์ AB ร่วมกัน เหลือ 3 AND + 2 OR", "Ex 8: ยอมไม่วง BC, AC แต่แชร์ ABC แทน → ประหยัด 1 AND gate!", "Ex 9: แชร์ A'C'D' และ AB'C ร่วมกันทั้ง F และ G"], "warn": "Errata Ch4: S22 F ต้องมี W'Y; S27 G=A'C+AB; S28 ป้าย F ซ้ำและขาเกตสลับ; S30 รูปเกตพิมพ์ A'B'C/A'C แทน AB'C/AC'", "slide": "assets/DLD_Ch4_S028.png", "cap": "Ch 4 Slide 28 — Ex 8 Shared Gate ABC"}]}], "errata": [{"loc": "Ch2 S19", "ch": 2, "typo": "4: 1010", "fix": "เป็น 1's comp ของ 5 (0101 → 1010)", "slide": "assets/DLD_Ch2_S019.png"}, {"loc": "Ch2 S26 (a)", "ch": 2, "typo": "100111, -(+3), -14", "fix": "011000 = +24 → 2's comp คือ 101000, ผลจริง -11-24 = -35 (Overflow)", "slide": "assets/DLD_Ch2_S026.png"}, {"loc": "Ch2 S26 (b)", "ch": 2, "typo": "011011 (ขาด +1)", "fix": "2's comp ของ -28 คือ 011100 (ผลบวก (0)101100 ถูกต้องแล้ว)", "slide": "assets/DLD_Ch2_S026.png"}, {"loc": "Ch2 S29 (a)", "ch": 2, "typo": "a. BCD 2421 → 87", "fix": "โจทย์ข้อ a คือ BCD 8421", "slide": "assets/DLD_Ch2_S029.png"}, {"loc": "Ch2 S34", "ch": 2, "typo": "2^(127-126) → 2^-1", "fix": "สูตรที่ถูกคือ 2^(126-127) = 2^-1 = -0.75", "slide": "assets/DLD_Ch2_S034.png"}, {"loc": "Ch3 S52", "ch": 3, "typo": "(a'b + ab') + c + d", "fix": "ลืม prime หลังวงเล็บ: (a'b + ab')' + c + d", "slide": "assets/DLD_Ch3_S052.png"}, {"loc": "Ch3 S55–56", "ch": 3, "typo": "(w+x'+z)(w'+v+z)(x+v+z)", "fix": "เฉลยใช้ y และ z': (w+x'+z)(x+y+z)(w'+y+z')", "slide": "assets/DLD_Ch3_S056.png"}, {"loc": "Ch3 S58", "ch": 3, "typo": "(c+d')(c+d)...", "fix": "ต้องเป็น (c+a')(c+d)(c'+b+a')(c'+b+d')", "slide": "assets/DLD_Ch3_S058.png"}, {"loc": "Ch4 S19", "ch": 4, "typo": "SOP: f = a'c + ab'c + acd'", "fix": "วงบนซ้ายคือ A'C': f = a'c' + ab'c + acd'", "slide": "assets/DLD_Ch4_S019.png"}, {"loc": "Ch4 S22", "ch": 4, "typo": "F = WX'Y' + W'Y' + WY'Z", "fix": "วงแดงซ้ายล่างคือ W'Y: F = WX'Y' + W'Y + WY'Z", "slide": "assets/DLD_Ch4_S022.png"}, {"loc": "Ch4 S24", "ch": 4, "typo": "สีน้ำเงิน BCD'E", "fix": "จากตารางและ BC=10, DE=11 ต้องเป็น BC'DE", "slide": "assets/DLD_Ch4_S024.png"}, {"loc": "Ch4 S27", "ch": 4, "typo": "G = A'C' + AB", "fix": "แถวล่าง C=1 ต้องเป็น G = A'C + AB", "slide": "assets/DLD_Ch4_S027.png"}, {"loc": "Ch4 S28", "ch": 4, "typo": "ป้าย F=... ซ้ำ + ขาเกต A,C", "fix": "2 อันขวาคือ G=AB'+AC, G=AB'+ABC; ขาเกตบน/ล่างคือ A',B และ A,B'", "slide": "assets/DLD_Ch4_S028.png"}, {"loc": "Ch4 S30", "ch": 4, "typo": "รูปเกต A'B'C และ A'C", "fix": "ตามสมการหัวสไลด์คือ AB'C และ AC'", "slide": "assets/DLD_Ch4_S030.png"}], "quiz": [{"ch": 1, "q": "สิ่งใดที่ใช้แยกความแตกต่างระหว่าง Combinational Logic กับ Sequential Logic?", "opts": ["จำนวนบิตอินพุต", "การมีเส้นป้อนกลับ (Feedback / Memory)", "การใช้ Positive หรือ Negative Logic", "จำนวนแถวใน Truth Table"], "ans": 1, "exp": "Combinational ขึ้นกับอินพุตปัจจุบันเท่านั้น ส่วน Sequential มีเส้น Feedback เก็บสถานะในอดีต (เช่น Old A ใน Ch1 S8)"}, {"ch": 1, "q": "ในระบบตัวอย่างของสไลด์ (0–0.5V = '0', 2.4–2.9V = '1') ช่วงแรงดัน 0.5V ถึง 2.4V มีความหมายว่าอย่างไร?", "opts": ["แทนค่า Don't Care (X)", "แทนสถานะ High-Z", "Illegal (ช่วงต้องห้าม ไม่นิยามค่า)", "แทนค่า Negative Logic '1'"], "ans": 2, "exp": "มีช่วง Illegal เพื่อสร้าง Noise Margin ไม่ให้วงจรตีความ 0 สลับกับ 1 เมื่อมีสัญญาณรบกวน (Ch1 S7)"}, {"ch": 1, "q": "ระบบมีอินพุต 5 ตัว จะมีจำนวนแถวใน Truth Table และสถานะที่เป็นไปได้ทั้งหมดกี่แถว?", "opts": ["10 แถว", "25 แถว", "32 แถว", "64 แถว"], "ans": 2, "exp": "n บิต/อินพุต มี 2^n สถานะ → 2^5 = 32 แถว"}, {"ch": 1, "q": "บน 7-Segment Display (BCD) จาก Ch1 S10–11 ตัวเลขใดบ้างที่มีขีดที่เป็น Don't Care (X)?", "opts": ["0, 1, 2", "3, 4, 5", "6 (a), 7 (f), 9 (d)", "8 เท่านั้น"], "ans": 2, "exp": "เลข 6 จะมี/ไม่มีขีด a ก็ได้, เลข 7 จะมี/ไม่มีขีด f ก็ได้ และเลข 9 จะมี/ไม่มีขีด d ก็ได้ รวมกับ BCD 10–15 ที่เป็น X ทั้งหมด"}, {"ch": 1, "q": "สัญญาณแบบ Negative Logic (Active-Low) ตีความแรงดันอย่างไรเมื่อ V1 > V2?", "opts": ["V1 = '1', V2 = '0'", "V1 = '0', V2 = '1'", "V1 = V2 = '1'", "ต้องมี 3 ระดับแรงดัน"], "ans": 1, "exp": "Negative Logic สลับจาก Positive Logic: แรงดันสูง (V1) = '0' และแรงดันต่ำ (V2) = '1' (Ch1 S6)"}, {"ch": 2, "q": "ช่วงค่าของเลขจำนวนเต็มแบบ 6-bit Two's Complement คือช่วงใด?", "opts": ["0 ถึง +63", "-31 ถึง +31", "-32 ถึง +31", "-32 ถึง +32"], "ans": 2, "exp": "สูตร n-bit 2's complement คือ -2^(n-1) ถึง +2^(n-1)-1 → 6 บิต ได้ [-32, +31] ดังนั้น +37 เก็บไม่ได้ (Ch2 S23)"}, {"ch": 2, "q": "ข้อใดคือวิธีทำ Sign Extension ที่ถูกต้องของเลข 4-bit 2's Complement `1100` (-4) ให้เป็น 8 บิต?", "opts": ["00001100", "10001100", "11111100", "11000000"], "ans": 2, "exp": "ต้องคัดลอก MSB (บิตซ้ายสุดคือ 1) เติมไปทางซ้าย ได้ 11111100 = -4 หากเติม 0 จะกลายเป็น +12 ผิดทันที (Ch2 S21)"}, {"ch": 2, "q": "เงื่อนไขใดใช้ตรวจจับ Overflow ในวงจรบวก Two's Complement (ทางฮาร์ดแวร์) ได้ตรงที่สุด?", "opts": ["Carry out จาก MSB เป็น 1", "Carry เข้า MSB ≠ Carry ออกจาก MSB", "ผลลัพธ์มีค่าเป็น 0", "MSB ของตัวตั้งทั้งสองเป็น 1 เสมอ"], "ans": 1, "exp": "ใน 2's comp ให้ตัด Carry out ทิ้งเสมอ แต่จะเกิด Overflow ก็ต่อเมื่อ C_in ≠ C_out ที่หลัก MSB (Ch2 S24)"}, {"ch": 2, "q": "แปลง `011101010001111010011010111` (จัดจากขวาทีละ 4 บิต) เป็นฐาน 16 ได้เท่าใด? (Ch2 S31)", "opts": ["7D4F8A3₁₆", "3A8F4D7₁₆", "3A8E4D7₁₆", "7A8F4D3₁₆"], "ans": 1, "exp": "จัดจากขวา: 011|1010|1000|1111|0100|1101|0111 → 3 A 8 F 4 D 7"}, {"ch": 2, "q": "ถ้าเก็บไบต์ `1000 0111` เป็น BCD Excess-3 จะมีค่าฐานสิบเท่าใด? (Ch2 S28–29)", "opts": ["87", "54", "135", "-121"], "ans": 1, "exp": "Excess-3 คือค่าจริง + 3 → 1000 (8−3=5), 0111 (7−3=4) → ได้ 54 (ส่วน BCD 8421=87, Unsigned=135, Signed=-121)"}, {"ch": 2, "q": "เลข IEEE 754 (32-bit) ที่มี S=1, Exponent=01111110 (126), Fraction=1000... (0.5) มีค่าเท่าใด?", "opts": ["-1.5", "-0.75", "+0.75", "-3.0"], "ans": 1, "exp": "(-1)^1 × 1.5 × 2^(126-127) = -1.5 × 2^(-1) = -0.75 (ระวังสไลด์ Ch2 S34 พิมพ์ 127-126 สลับที่)"}, {"ch": 2, "q": "ผลบวก 4-bit 2's Complement: `0101 (+5) + 0100 (+4)` จะเกิดอะไรขึ้น?", "opts": ["ได้ 1001 = +9 ปกติ", "ได้ 1001 ดูเหมือน -7 เกิด Overflow", "ได้ 0001 = +1 ตัด carry ทิ้ง", "ไม่เกิด Overflow เพราะ C_out = 0"], "ans": 1, "exp": "บวก+บวก แต่ผลลัพธ์ขึ้นต้นด้วย 1 (-7) เพราะ +9 เกินช่วง [-8, +7] ของ 4 บิต (Ch2 S20)"}, {"ch": 3, "q": "การสร้างเกต 2-input NAND ด้วยวงจร CMOS ต้องต่อทรานซิสเตอร์อย่างไร?", "opts": ["PMOS อนุกรมบน, NMOS ขนานล่าง", "PMOS ขนานบน, NMOS อนุกรมล่าง", "PMOS อนุกรมบน, NMOS อนุกรมล่าง", "PMOS ขนานบน, NMOS ขนานล่าง"], "ans": 1, "exp": "NAND ดึงลง GND เฉพาะเมื่อ A=1 AND B=1 → NMOS ต้องต่ออนุกรมด้านล่าง และ PMOS ต่อขนานด้านบน (Ch3 S20)"}, {"ch": 3, "q": "การสร้าง 3-input NOR gate ด้วย CMOS (Practice Ch3 S23) ต้องใช้อะไร?", "opts": ["PMOS 3 ตัวขนานบน, NMOS 3 ตัวอนุกรมล่าง", "PMOS 3 ตัวอนุกรมบน, NMOS 3 ตัวขนานล่าง", "PMOS 2 ตัว + NMOS 2 ตัว", "NOR 2 อินพุตต่อขนานกัน"], "ans": 1, "exp": "NOR ให้เอาต์พุต 1 เฉพาะเมื่อ A=B=C=0 → PMOS ทั้ง 3 ตัวต้องอนุกรมด้านบน และ NMOS ทั้ง 3 ตัวขนานด้านล่าง"}, {"ch": 3, "q": "ทฤษฎีบท T12 Consensus ระบุว่า `xy + x'z + yz` ลดรูปเหลืออะไร?", "opts": ["xy + yz", "x'z + yz", "xy + x'z", "xyz"], "ans": 2, "exp": "เทอม consensus yz เป็นส่วนเกิน (redundant) เพราะ yz = yz(x+x') ถูกคลุมโดย xy และ x'z หมดแล้ว (Ch3 S65)"}, {"ch": 3, "q": "ตามกฎการแจกแจงใน Boolean Algebra (T8 Dual) นิพจน์ `(x + y)(x + z)` เท่ากับข้อใด?", "opts": ["x + y + z", "x + yz", "xy + xz", "x(y + z)"], "ans": 1, "exp": "ต่างจากพีชคณิตปกติ! (x+y)(x+z) = xx + xz + xy + yz = x(1+z+y) + yz = x + yz (Ch3 S29–30)"}, {"ch": 3, "q": "ในตัวอย่าง Ex 7 (Ch3 S60) `f = y'(w' + x'z) + y(xz + wz')` ทำไมขาเกต NAND ที่รวมกับ `(x'z)'` จึงป้อน `w` ตรงๆ ไม่ใช่ `w'`?", "opts": ["เป็นจุดพิมพ์ผิดบนสไลด์", "เพราะ (w · (x'z)')' = w' + x'z ตาม DeMorgan", "เพราะมี Inverter แอบอยู่ข้างใน", "เพื่อทำให้เป็น POS"], "ans": 1, "exp": "NAND ทำหน้าที่เหมือน OR หลังกลับอินพุต: [w · (x'z)']' = w' + (x'z)'' = w' + x'z ตรงตามสมการพอดี!"}, {"ch": 3, "q": "ข้อใดคือวิธีสร้างสมการ `Z1 = ABC' + A'C + B'C` ด้วยจำนวน TTL Package น้อยที่สุด (Ch3 S63–64)?", "opts": ["Two-Level AND-OR (3 pkgs)", "Multi-Level 2-in gates (3 pkgs)", "Z3 = AB ⊕ C (2 pkgs)", "ใช้ NAND อย่างเดียว (5 pkgs)"], "ans": 2, "exp": "การยุบเป็น Z3 = AB ⊕ C ใช้แค่ 1× 2-input AND และ 1× 2-input XOR รวม 2 แพ็กเกจ IC เท่านั้น"}, {"ch": 3, "q": "เมื่อแปลงวงจร OR-AND 2 ชั้นด้วย Bubble Pushing (Ch3 S40) จะได้วงจรชนิดใด?", "opts": ["NAND-NAND", "NOR-NOR", "XOR-XNOR", "AND-NOR"], "ans": 1, "exp": "เติม bubble คู่ระหว่างชั้น → OR+bubble เป็น NOR, bubble-input AND ตาม DeMorgan ก็คือ NOR!"}, {"ch": 4, "q": "หัวแถว/หัวคอลัมน์ของ K-Map ต้องเรียงลำดับอย่างไร?", "opts": ["00, 01, 10, 11", "00, 01, 11, 10 (Gray Code)", "00, 10, 01, 11", "11, 10, 01, 00"], "ans": 1, "exp": "Gray Code ทำให้ช่องติดกันต่างกันแค่ 1 บิตเสมอ จึงยุบตัวแปรที่เปลี่ยนค่าทิ้งได้"}, {"ch": 4, "q": "ใน K-Map 4 ตัวแปร หากวงกลุ่มขนาด 8 ช่อง (Group of 8) จะเหลือตัวแปรกี่ตัวในเทอมนั้น?", "opts": ["4 ตัวแปร", "3 ตัวแปร", "2 ตัวแปร", "1 ตัวแปร"], "ans": 3, "exp": "สูตร n − k: กลุ่ม 8 = 2^3 → k = 3 → 4 − 3 = 1 ตัวแปร (Ch4 S7)"}, {"ch": 4, "q": "บทเรียนจากกับดัก 'Don't be greedy!' (Ch4 S14) คืออะไร?", "opts": ["ห้ามวงช่องมุม 4 ช่อง", "ห้ามวงก้อน 4 ช่องตรงกลางก่อนถ้าทำให้เหลือ 1 ขอบนอกที่ต้องวงเพิ่มจนเทอมรวมเยอะกว่า", "ห้ามซ้อนทับวงกลมกัน", "ให้วงขนาด 1 ช่องเสมอ"], "ans": 1, "exp": "ใน S14 การวงก้อน 4 ช่องตรงกลางได้ 5 เทอม แต่ยอมทิ้งก้อนกลางแล้ววง 2 ช่อง 4 วงได้แค่ 4 เทอม!"}, {"ch": 4, "q": "นิยามของ Essential Prime Implicant (EPI) คืออะไร?", "opts": ["วงที่ใหญ่ที่สุดใน K-Map", "PI ที่มีเลข 1 อย่างน้อยหนึ่งตัวที่ถูกคลุมโดย PI นั้นเพียงวงเดียว (1*)", "วงที่มี Don't Care (X) อยู่ด้วย", "เทอมที่มีตัวแปรน้อยสุด"], "ans": 1, "exp": "ถ้าช่อง 1* ถูกคลุมได้แค่ PI เดียว แปลว่า PI นั้นขาดไม่ได้ ต้องเลือกเข้าคำตอบเสมอ (Ch4 S18)"}, {"ch": 4, "q": "ในปัญหา Multiple Output (Ch4 S28 Ex 8) ทำไมจึงยอมใช้ `ABC` (3 ตัวแปร) แทนที่จะใช้ `BC` และ `AC` (2 ตัวแปร)?", "opts": ["เพราะ BC ผิดกฎ K-Map", "เพื่อให้แชร์ AND gate เดียวกันระหว่าง F กับ G ลดจาก 4 เกตเหลือ 3 เกต", "เพราะ ABC มี delay น้อยกว่า", "เพราะต้องแปลงเป็น POS"], "ans": 1, "exp": "ในระบบหลายเอาต์พุต การแชร์เกต ABC ร่วมกันช่วยลดจำนวนเกตรวมจาก 4 AND เป็น 3 AND + 2 OR!"}], "slides": [{"ch": 1, "s": 3, "file": "assets/DLD_Ch1_S003.png", "title": "Chapter 1 Slide 3"}, {"ch": 1, "s": 4, "file": "assets/DLD_Ch1_S004.png", "title": "Chapter 1 Slide 4"}, {"ch": 1, "s": 5, "file": "assets/DLD_Ch1_S005.png", "title": "Chapter 1 Slide 5"}, {"ch": 1, "s": 6, "file": "assets/DLD_Ch1_S006.png", "title": "Chapter 1 Slide 6"}, {"ch": 1, "s": 7, "file": "assets/DLD_Ch1_S007.png", "title": "Chapter 1 Slide 7"}, {"ch": 1, "s": 8, "file": "assets/DLD_Ch1_S008.png", "title": "Chapter 1 Slide 8"}, {"ch": 1, "s": 9, "file": "assets/DLD_Ch1_S009.png", "title": "Chapter 1 Slide 9"}, {"ch": 1, "s": 10, "file": "assets/DLD_Ch1_S010.png", "title": "Chapter 1 Slide 10"}, {"ch": 1, "s": 11, "file": "assets/DLD_Ch1_S011.png", "title": "Chapter 1 Slide 11"}, {"ch": 2, "s": 4, "file": "assets/DLD_Ch2_S004.png", "title": "Chapter 2 Slide 4"}, {"ch": 2, "s": 5, "file": "assets/DLD_Ch2_S005.png", "title": "Chapter 2 Slide 5"}, {"ch": 2, "s": 6, "file": "assets/DLD_Ch2_S006.png", "title": "Chapter 2 Slide 6"}, {"ch": 2, "s": 7, "file": "assets/DLD_Ch2_S007.png", "title": "Chapter 2 Slide 7"}, {"ch": 2, "s": 9, "file": "assets/DLD_Ch2_S009.png", "title": "Chapter 2 Slide 9"}, {"ch": 2, "s": 10, "file": "assets/DLD_Ch2_S010.png", "title": "Chapter 2 Slide 10"}, {"ch": 2, "s": 14, "file": "assets/DLD_Ch2_S014.png", "title": "Chapter 2 Slide 14"}, {"ch": 2, "s": 17, "file": "assets/DLD_Ch2_S017.png", "title": "Chapter 2 Slide 17"}, {"ch": 2, "s": 18, "file": "assets/DLD_Ch2_S018.png", "title": "Chapter 2 Slide 18"}, {"ch": 2, "s": 19, "file": "assets/DLD_Ch2_S019.png", "title": "Chapter 2 Slide 19"}, {"ch": 2, "s": 20, "file": "assets/DLD_Ch2_S020.png", "title": "Chapter 2 Slide 20"}, {"ch": 2, "s": 21, "file": "assets/DLD_Ch2_S021.png", "title": "Chapter 2 Slide 21"}, {"ch": 2, "s": 24, "file": "assets/DLD_Ch2_S024.png", "title": "Chapter 2 Slide 24"}, {"ch": 2, "s": 26, "file": "assets/DLD_Ch2_S026.png", "title": "Chapter 2 Slide 26"}, {"ch": 2, "s": 27, "file": "assets/DLD_Ch2_S027.png", "title": "Chapter 2 Slide 27"}, {"ch": 2, "s": 29, "file": "assets/DLD_Ch2_S029.png", "title": "Chapter 2 Slide 29"}, {"ch": 2, "s": 31, "file": "assets/DLD_Ch2_S031.png", "title": "Chapter 2 Slide 31"}, {"ch": 2, "s": 32, "file": "assets/DLD_Ch2_S032.png", "title": "Chapter 2 Slide 32"}, {"ch": 2, "s": 33, "file": "assets/DLD_Ch2_S033.png", "title": "Chapter 2 Slide 33"}, {"ch": 2, "s": 34, "file": "assets/DLD_Ch2_S034.png", "title": "Chapter 2 Slide 34"}, {"ch": 3, "s": 6, "file": "assets/DLD_Ch3_S006.png", "title": "Chapter 3 Slide 6"}, {"ch": 3, "s": 7, "file": "assets/DLD_Ch3_S007.png", "title": "Chapter 3 Slide 7"}, {"ch": 3, "s": 8, "file": "assets/DLD_Ch3_S008.png", "title": "Chapter 3 Slide 8"}, {"ch": 3, "s": 9, "file": "assets/DLD_Ch3_S009.png", "title": "Chapter 3 Slide 9"}, {"ch": 3, "s": 10, "file": "assets/DLD_Ch3_S010.png", "title": "Chapter 3 Slide 10"}, {"ch": 3, "s": 11, "file": "assets/DLD_Ch3_S011.png", "title": "Chapter 3 Slide 11"}, {"ch": 3, "s": 12, "file": "assets/DLD_Ch3_S012.png", "title": "Chapter 3 Slide 12"}, {"ch": 3, "s": 13, "file": "assets/DLD_Ch3_S013.png", "title": "Chapter 3 Slide 13"}, {"ch": 3, "s": 14, "file": "assets/DLD_Ch3_S014.png", "title": "Chapter 3 Slide 14"}, {"ch": 3, "s": 15, "file": "assets/DLD_Ch3_S015.png", "title": "Chapter 3 Slide 15"}, {"ch": 3, "s": 16, "file": "assets/DLD_Ch3_S016.png", "title": "Chapter 3 Slide 16"}, {"ch": 3, "s": 17, "file": "assets/DLD_Ch3_S017.png", "title": "Chapter 3 Slide 17"}, {"ch": 3, "s": 18, "file": "assets/DLD_Ch3_S018.png", "title": "Chapter 3 Slide 18"}, {"ch": 3, "s": 19, "file": "assets/DLD_Ch3_S019.png", "title": "Chapter 3 Slide 19"}, {"ch": 3, "s": 20, "file": "assets/DLD_Ch3_S020.png", "title": "Chapter 3 Slide 20"}, {"ch": 3, "s": 21, "file": "assets/DLD_Ch3_S021.png", "title": "Chapter 3 Slide 21"}, {"ch": 3, "s": 22, "file": "assets/DLD_Ch3_S022.png", "title": "Chapter 3 Slide 22"}, {"ch": 3, "s": 24, "file": "assets/DLD_Ch3_S024.png", "title": "Chapter 3 Slide 24"}, {"ch": 3, "s": 25, "file": "assets/DLD_Ch3_S025.png", "title": "Chapter 3 Slide 25"}, {"ch": 3, "s": 27, "file": "assets/DLD_Ch3_S027.png", "title": "Chapter 3 Slide 27"}, {"ch": 3, "s": 28, "file": "assets/DLD_Ch3_S028.png", "title": "Chapter 3 Slide 28"}, {"ch": 3, "s": 29, "file": "assets/DLD_Ch3_S029.png", "title": "Chapter 3 Slide 29"}, {"ch": 3, "s": 30, "file": "assets/DLD_Ch3_S030.png", "title": "Chapter 3 Slide 30"}, {"ch": 3, "s": 32, "file": "assets/DLD_Ch3_S032.png", "title": "Chapter 3 Slide 32"}, {"ch": 3, "s": 33, "file": "assets/DLD_Ch3_S033.png", "title": "Chapter 3 Slide 33"}, {"ch": 3, "s": 35, "file": "assets/DLD_Ch3_S035.png", "title": "Chapter 3 Slide 35"}, {"ch": 3, "s": 36, "file": "assets/DLD_Ch3_S036.png", "title": "Chapter 3 Slide 36"}, {"ch": 3, "s": 37, "file": "assets/DLD_Ch3_S037.png", "title": "Chapter 3 Slide 37"}, {"ch": 3, "s": 38, "file": "assets/DLD_Ch3_S038.png", "title": "Chapter 3 Slide 38"}, {"ch": 3, "s": 39, "file": "assets/DLD_Ch3_S039.png", "title": "Chapter 3 Slide 39"}, {"ch": 3, "s": 40, "file": "assets/DLD_Ch3_S040.png", "title": "Chapter 3 Slide 40"}, {"ch": 3, "s": 41, "file": "assets/DLD_Ch3_S041.png", "title": "Chapter 3 Slide 41"}, {"ch": 3, "s": 42, "file": "assets/DLD_Ch3_S042.png", "title": "Chapter 3 Slide 42"}, {"ch": 3, "s": 45, "file": "assets/DLD_Ch3_S045.png", "title": "Chapter 3 Slide 45"}, {"ch": 3, "s": 47, "file": "assets/DLD_Ch3_S047.png", "title": "Chapter 3 Slide 47"}, {"ch": 3, "s": 48, "file": "assets/DLD_Ch3_S048.png", "title": "Chapter 3 Slide 48"}, {"ch": 3, "s": 51, "file": "assets/DLD_Ch3_S051.png", "title": "Chapter 3 Slide 51"}, {"ch": 3, "s": 52, "file": "assets/DLD_Ch3_S052.png", "title": "Chapter 3 Slide 52"}, {"ch": 3, "s": 54, "file": "assets/DLD_Ch3_S054.png", "title": "Chapter 3 Slide 54"}, {"ch": 3, "s": 56, "file": "assets/DLD_Ch3_S056.png", "title": "Chapter 3 Slide 56"}, {"ch": 3, "s": 58, "file": "assets/DLD_Ch3_S058.png", "title": "Chapter 3 Slide 58"}, {"ch": 3, "s": 60, "file": "assets/DLD_Ch3_S060.png", "title": "Chapter 3 Slide 60"}, {"ch": 3, "s": 63, "file": "assets/DLD_Ch3_S063.png", "title": "Chapter 3 Slide 63"}, {"ch": 3, "s": 64, "file": "assets/DLD_Ch3_S064.png", "title": "Chapter 3 Slide 64"}, {"ch": 4, "s": 3, "file": "assets/DLD_Ch4_S003.png", "title": "Chapter 4 Slide 3"}, {"ch": 4, "s": 4, "file": "assets/DLD_Ch4_S004.png", "title": "Chapter 4 Slide 4"}, {"ch": 4, "s": 5, "file": "assets/DLD_Ch4_S005.png", "title": "Chapter 4 Slide 5"}, {"ch": 4, "s": 6, "file": "assets/DLD_Ch4_S006.png", "title": "Chapter 4 Slide 6"}, {"ch": 4, "s": 7, "file": "assets/DLD_Ch4_S007.png", "title": "Chapter 4 Slide 7"}, {"ch": 4, "s": 8, "file": "assets/DLD_Ch4_S008.png", "title": "Chapter 4 Slide 8"}, {"ch": 4, "s": 9, "file": "assets/DLD_Ch4_S009.png", "title": "Chapter 4 Slide 9"}, {"ch": 4, "s": 10, "file": "assets/DLD_Ch4_S010.png", "title": "Chapter 4 Slide 10"}, {"ch": 4, "s": 12, "file": "assets/DLD_Ch4_S012.png", "title": "Chapter 4 Slide 12"}, {"ch": 4, "s": 13, "file": "assets/DLD_Ch4_S013.png", "title": "Chapter 4 Slide 13"}, {"ch": 4, "s": 14, "file": "assets/DLD_Ch4_S014.png", "title": "Chapter 4 Slide 14"}, {"ch": 4, "s": 15, "file": "assets/DLD_Ch4_S015.png", "title": "Chapter 4 Slide 15"}, {"ch": 4, "s": 16, "file": "assets/DLD_Ch4_S016.png", "title": "Chapter 4 Slide 16"}, {"ch": 4, "s": 18, "file": "assets/DLD_Ch4_S018.png", "title": "Chapter 4 Slide 18"}, {"ch": 4, "s": 19, "file": "assets/DLD_Ch4_S019.png", "title": "Chapter 4 Slide 19"}, {"ch": 4, "s": 21, "file": "assets/DLD_Ch4_S021.png", "title": "Chapter 4 Slide 21"}, {"ch": 4, "s": 22, "file": "assets/DLD_Ch4_S022.png", "title": "Chapter 4 Slide 22"}, {"ch": 4, "s": 23, "file": "assets/DLD_Ch4_S023.png", "title": "Chapter 4 Slide 23"}, {"ch": 4, "s": 24, "file": "assets/DLD_Ch4_S024.png", "title": "Chapter 4 Slide 24"}, {"ch": 4, "s": 25, "file": "assets/DLD_Ch4_S025.png", "title": "Chapter 4 Slide 25"}, {"ch": 4, "s": 26, "file": "assets/DLD_Ch4_S026.png", "title": "Chapter 4 Slide 26"}, {"ch": 4, "s": 27, "file": "assets/DLD_Ch4_S027.png", "title": "Chapter 4 Slide 27"}, {"ch": 4, "s": 28, "file": "assets/DLD_Ch4_S028.png", "title": "Chapter 4 Slide 28"}, {"ch": 4, "s": 29, "file": "assets/DLD_Ch4_S029.png", "title": "Chapter 4 Slide 29"}, {"ch": 4, "s": 30, "file": "assets/DLD_Ch4_S030.png", "title": "Chapter 4 Slide 30"}]};
+  </script>
+  <script>
+(function () {
+  "use strict";
+
+  const DATA = window.DLD_DATA;
+  const LOOP_COLORS = [
+    "var(--color-loop-0)",
+    "var(--color-loop-1)",
+    "var(--color-loop-2)",
+    "var(--color-loop-3)",
+    "var(--color-loop-4)",
+    "var(--color-loop-5)"
+  ];
+
+  // ---------------- Utilities ----------------
+  function $(id) { return document.getElementById(id); }
+  function esc(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function popcount(x) {
+    let c = 0;
+    while (x) { x &= x - 1; c++; }
+    return c;
+  }
+
+  function toBin(n, bits) {
+    if (n < 0) n = (1 << bits) + n;
+    return (n >>> 0).toString(2).padStart(bits, "0").slice(-bits);
+  }
+
+  function readLS(key, fallback) {
+    try {
+      const v = localStorage.getItem(key);
+      return v ? JSON.parse(v) : fallback;
+    } catch (_) { return fallback; }
+  }
+
+  function writeLS(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
+  }
+
+  // ---------------- Theme ----------------
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    const lbl = $("theme-label");
+    if (lbl) lbl.textContent = theme === "paper" ? "Paper" : "Graphite";
+    writeLS("dld_theme", theme);
+  }
+
+  $("theme-toggle").addEventListener("click", function () {
+    const cur = document.documentElement.getAttribute("data-theme") || "graphite";
+    applyTheme(cur === "paper" ? "graphite" : "paper");
+  });
+
+  applyTheme(readLS("dld_theme", "graphite"));
+
+  // ---------------- Navigation ----------------
+  function switchWorkspace(name) {
+    document.querySelectorAll(".workspace").forEach(function (w) {
+      w.classList.toggle("active", w.id === "ws-" + name);
+    });
+    document.querySelectorAll(".nav-btn").forEach(function (b) {
+      b.setAttribute("aria-selected", b.dataset.ws === name ? "true" : "false");
+    });
+    writeLS("dld_ws", name);
+    if (name === "kmap") {
+      requestAnimationFrame(drawKmapLoops);
+    }
+  }
+
+  document.querySelectorAll(".nav-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      switchWorkspace(btn.dataset.ws);
+    });
+  });
+
+  // ---------------- Lightbox Modal ----------------
+  let modalSlides = [];
+  let modalIndex = -1;
+
+  function openModal(src, title, list, idx) {
+    modalSlides = list || [{ file: src, title: title }];
+    modalIndex = typeof idx === "number" ? idx : 0;
+    const item = modalSlides[modalIndex] || { file: src, title: title };
+    const cap = item.title || title;
+    $("modal-img").src = item.file;
+    $("modal-img").alt = cap;
+    $("modal-title").textContent = cap;
+    const showNav = modalSlides.length > 1;
+    $("modal-prev").style.display = showNav ? "inline-flex" : "none";
+    $("modal-next").style.display = showNav ? "inline-flex" : "none";
+    $("slide-modal").classList.add("open");
+  }
+
+  function closeModal() {
+    $("slide-modal").classList.remove("open");
+    $("modal-img").src = "";
+  }
+
+  $("modal-close").addEventListener("click", closeModal);
+  $("slide-modal").addEventListener("click", function (e) {
+    if (e.target === $("slide-modal")) closeModal();
+  });
+  $("modal-prev").addEventListener("click", function () {
+    if (modalSlides.length < 2) return;
+    modalIndex = (modalIndex - 1 + modalSlides.length) % modalSlides.length;
+    openModal(null, null, modalSlides, modalIndex);
+  });
+  $("modal-next").addEventListener("click", function () {
+    if (modalSlides.length < 2) return;
+    modalIndex = (modalIndex + 1) % modalSlides.length;
+    openModal(null, null, modalSlides, modalIndex);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (!$("slide-modal").classList.contains("open")) return;
+    if (e.key === "Escape") closeModal();
+    if (e.key === "ArrowLeft") $("modal-prev").click();
+    if (e.key === "ArrowRight") $("modal-next").click();
+  });
+
+  // ---------------- Learn Workspace ----------------
+  let activeCh = 1;
+
+  function renderLearn() {
+    const toc = $("learn-toc");
+    toc.innerHTML = DATA.chapters.map(function (c) {
+      return '<button type="button" class="toc-btn' + (c.id === activeCh ? " active" : "") + '" data-ch="' + c.id + '">' +
+        '<span>' + esc(c.code) + ': ' + esc(c.thai) + '</span>' +
+        '<span class="toc-meta">' + c.slidesCount + ' slides | ' + c.items.length + ' topics</span>' +
+      '</button>';
+    }).join("");
+
+    toc.querySelectorAll(".toc-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        activeCh = Number(b.dataset.ch);
+        renderLearn();
+      });
+    });
+
+    const ch = DATA.chapters.find(function (c) { return c.id === activeCh; });
+    const body = $("learn-content");
+    const itemsHtml = ch.items.map(function (it) {
+      const bullets = (it.bullets || []).map(function (bl) {
+        return "<li>" + esc(bl) + "</li>";
+      }).join("");
+      const formula = it.formula ? '<div class="lesson-formula">' + esc(it.formula) + '</div>' : "";
+      const note = it.note ? '<div class="lesson-note">' + esc(it.note) + '</div>' : "";
+      const warn = it.warn ? '<div class="lesson-warn">' + esc(it.warn) + '</div>' : "";
+      const act = it.action
+        ? '<div style="margin-top:12px;"><button type="button" class="btn btn-primary btn-sm lesson-jump" data-goto="' + esc(it.action.goto) + '" data-sub="' + esc(it.action.sub || "") + '">' + esc(it.action.label) + '</button></div>'
+        : "";
+      return '<div class="lesson-item">' +
+        '<div class="lesson-body">' +
+          '<h2>' + esc(it.title) + '</h2>' +
+          '<ul>' + bullets + '</ul>' +
+          formula + note + warn + act +
+        '</div>' +
+        '<div>' +
+          '<img class="slide-shot" loading="lazy" src="' + esc(it.slide) + '" alt="' + esc(it.cap) + '" data-cap="' + esc(it.cap) + '">' +
+          '<div class="slide-shot-cap"><span>' + esc(it.cap) + '</span><span>คลิกเพื่อขยาย</span></div>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+
+    body.innerHTML =
+      '<div class="panel-title" style="margin-bottom:4px;">' +
+        '<span>' + esc(ch.code) + ' — ' + esc(ch.title) + '</span>' +
+        '<span class="pill-stat">' + ch.slidesCount + ' สไลด์</span>' +
+      '</div>' +
+      '<p style="color:var(--color-muted); font-size:14.5px; margin-bottom:18px;">' + esc(ch.summary) + '</p>' +
+      itemsHtml;
+
+    body.querySelectorAll(".slide-shot").forEach(function (img) {
+      img.addEventListener("click", function () {
+        const chSlides = DATA.slides.filter(function (s) { return s.ch === ch.id; });
+        const src = img.getAttribute("src");
+        const idx = chSlides.findIndex(function (s) { return s.file === src; });
+        if (idx >= 0) openModal(null, null, chSlides, idx);
+        else openModal(src, img.dataset.cap);
+      });
+    });
+
+    body.querySelectorAll(".lesson-jump").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const ws = btn.dataset.goto;
+        const sub = btn.dataset.sub;
+        switchWorkspace(ws);
+        if (ws === "num" && sub) switchNumSub(sub);
+        if (ws === "cmos" && sub) switchCmosSub(sub);
+      });
+    });
+  }
+
+  // ---------------- Quine-McCluskey + Exact Cover Solver ----------------
+  function qmSolve(numVars, ones, dontCares) {
+    const vars = numVars === 2 ? ["A", "B"] : (numVars === 3 ? ["A", "B", "C"] : ["A", "B", "C", "D"]);
+    const allTerms = Array.from(new Set(ones.concat(dontCares))).sort(function (a, b) { return a - b; });
+    const reqSet = new Set(ones);
+
+    if (ones.length === 0) {
+      return { pis: [], epis: [], cover: [], expr: "0" };
+    }
+    if (allTerms.length === (1 << numVars)) {
+      const fullMask = (1 << numVars) - 1;
+      const p = { val: 0, mask: fullMask, minterms: allTerms.slice(), essential: true, stars: ones.slice(), term: "1" };
+      return { pis: [p], epis: [p], cover: [p], expr: "1" };
+    }
+
+    // group by popcount: item = { val, mask } where mask bits=1 mean '-'
+    let groups = new Map();
+    allTerms.forEach(function (m) {
+      const k = m + "|0";
+      groups.set(k, { val: m, mask: 0, used: false });
+    });
+
+    const piMap = new Map();
+    let current = Array.from(groups.values());
+    while (current.length > 0) {
+      const nextMap = new Map();
+      for (let i = 0; i < current.length; i++) {
+        for (let j = i + 1; j < current.length; j++) {
+          const a = current[i];
+          const b = current[j];
+          if (a.mask !== b.mask) continue;
+          const diff = a.val ^ b.val;
+          if (diff && (diff & (diff - 1)) === 0) {
+            a.used = true;
+            b.used = true;
+            const nmask = a.mask | diff;
+            const nval = a.val & ~nmask;
+            const key = nval + "|" + nmask;
+            if (!nextMap.has(key)) nextMap.set(key, { val: nval, mask: nmask, used: false });
+          }
+        }
+      }
+      current.forEach(function (it) {
+        if (!it.used) {
+          const key = it.val + "|" + it.mask;
+          if (!piMap.has(key)) piMap.set(key, { val: it.val, mask: it.mask });
+        }
+      });
+      current = Array.from(nextMap.values());
+    }
+
+    function covers(pi, m) {
+      return ((m & ~pi.mask) === pi.val);
+    }
+
+    function formatTerm(pi, isPOS) {
+      const parts = [];
+      for (let b = numVars - 1; b >= 0; b--) {
+        if ((pi.mask >> b) & 1) continue;
+        const bit = (pi.val >> b) & 1;
+        const name = vars[numVars - 1 - b];
+        if (isPOS) parts.push(bit === 1 ? name + "'" : name);
+        else parts.push(bit === 0 ? name + "'" : name);
+      }
+      if (parts.length === 0) return isPOS ? "0" : "1";
+      return isPOS ? "(" + parts.join(" + ") + ")" : parts.join("");
+    }
+
+    const pis = Array.from(piMap.values()).map(function (pi) {
+      const ms = [];
+      for (let m = 0; m < (1 << numVars); m++) {
+        if (covers(pi, m)) ms.push(m);
+      }
+      const reqCovered = ms.filter(function (m) { return reqSet.has(m); });
+      return {
+        val: pi.val,
+        mask: pi.mask,
+        minterms: ms,
+        reqCovered: reqCovered,
+        literals: numVars - popcount(pi.mask),
+        term: formatTerm(pi, false),
+        posTerm: formatTerm(pi, true),
+        essential: false,
+        stars: []
+      };
+    }).filter(function (p) { return p.reqCovered.length > 0; });
+
+    // Count coverage per required minterm
+    const covCount = new Map();
+    ones.forEach(function (m) { covCount.set(m, []); });
+    pis.forEach(function (p, idx) {
+      p.reqCovered.forEach(function (m) { covCount.get(m).push(idx); });
+    });
+
+    const chosen = new Set();
+    const covered = new Set();
+    covCount.forEach(function (arr, m) {
+      if (arr.length === 1) {
+        const idx = arr[0];
+        pis[idx].essential = true;
+        pis[idx].stars.push(m);
+        chosen.add(idx);
+      }
+    });
+    chosen.forEach(function (idx) {
+      pis[idx].reqCovered.forEach(function (m) { covered.add(m); });
+    });
+
+    const remaining = ones.filter(function (m) { return !covered.has(m); });
+    const candIdx = [];
+    pis.forEach(function (_, idx) {
+      if (!chosen.has(idx)) candIdx.push(idx);
+    });
+
+    let bestExtra = null;
+    let bestCost = Infinity;
+
+    if (remaining.length === 0) {
+      bestExtra = [];
+    } else {
+      // Exact branch-and-bound / Petrick search (fast for <= 4 vars)
+      const remList = remaining;
+      function search(idxPos, picked, covSet, litSum) {
+        if (picked.length + chosen.size > 8) return;
+        const allOk = remList.every(function (m) { return covSet.has(m); });
+        if (allOk) {
+          const score = picked.length * 100 + litSum;
+          if (score < bestCost) {
+            bestCost = score;
+            bestExtra = picked.slice();
+          }
+          return;
+        }
+        if (idxPos >= candIdx.length) return;
+        const curScore = picked.length * 100 + litSum;
+        if (curScore >= bestCost) return;
+
+        // find first uncovered minterm
+        let firstUncov = -1;
+        for (let k = 0; k < remList.length; k++) {
+          if (!covSet.has(remList[k])) { firstUncov = remList[k]; break; }
+        }
+        const options = candIdx.filter(function (ci) {
+          return ci >= candIdx[idxPos] && pis[ci].reqCovered.indexOf(firstUncov) >= 0;
+        });
+        for (let oi = 0; oi < options.length; oi++) {
+          const ci = options[oi];
+          if (picked.indexOf(ci) >= 0) continue;
+          const nextCov = new Set(covSet);
+          pis[ci].reqCovered.forEach(function (m) { nextCov.add(m); });
+          picked.push(ci);
+          search(0, picked, nextCov, litSum + pis[ci].literals);
+          picked.pop();
+        }
+      }
+      // Deduplicate by checking all subsets that cover firstUncov
+      const remSetInit = new Set();
+      function exactCover(picked, covSet, litSum) {
+        let firstUncov = -1;
+        for (let k = 0; k < remList.length; k++) {
+          if (!covSet.has(remList[k])) { firstUncov = remList[k]; break; }
+        }
+        if (firstUncov === -1) {
+          const score = picked.length * 100 + litSum;
+          if (score < bestCost) {
+            bestCost = score;
+            bestExtra = picked.slice();
+          }
+          return;
+        }
+        if (picked.length * 100 + litSum >= bestCost) return;
+        const opts = candIdx.filter(function (ci) {
+          return pis[ci].reqCovered.indexOf(firstUncov) >= 0 && picked.indexOf(ci) < 0;
+        }).sort(function (a, b) {
+          return pis[b].reqCovered.length - pis[a].reqCovered.length;
+        });
+        for (let i = 0; i < opts.length; i++) {
+          const ci = opts[i];
+          const nc = new Set(covSet);
+          pis[ci].reqCovered.forEach(function (m) { nc.add(m); });
+          picked.push(ci);
+          exactCover(picked, nc, litSum + pis[ci].literals);
+          picked.pop();
+        }
+      }
+      exactCover([], remSetInit, 0);
+      if (!bestExtra) {
+        // Greedy fallback safeguard
+        bestExtra = [];
+        const tmpCov = new Set(covered);
+        while (ones.some(function (m) { return !tmpCov.has(m); })) {
+          let bIdx = -1, bGain = -1;
+          candIdx.forEach(function (ci) {
+            if (bestExtra.indexOf(ci) >= 0) return;
+            const g = pis[ci].reqCovered.filter(function (m) { return !tmpCov.has(m); }).length;
+            if (g > bGain) { bGain = g; bIdx = ci; }
+          });
+          if (bIdx < 0) break;
+          bestExtra.push(bIdx);
+          pis[bIdx].reqCovered.forEach(function (m) { tmpCov.add(m); });
+        }
+      }
+    }
+
+    const cover = [];
+    chosen.forEach(function (idx) { cover.push(pis[idx]); });
+    (bestExtra || []).forEach(function (idx) { cover.push(pis[idx]); });
+    cover.sort(function (a, b) { return b.minterms.length - a.minterms.length; });
+
+    const expr = cover.map(function (p) { return p.term; }).join(" + ");
+    const posExpr = cover.map(function (p) { return p.posTerm; }).join("");
+    return {
+      pis: pis,
+      epis: pis.filter(function (p) { return p.essential; }),
+      cover: cover,
+      expr: expr || "0",
+      posExpr: posExpr || "1"
+    };
+  }
+
+  // ---------------- K-Map Lab ----------------
+  const GRAY2 = [0, 1, 3, 2];
+  const KMAP_PRESETS = [
+    { name: "Ch4 Ex 1", vars: 4, ones: [0,2,4,6,7,8,9,11,12,14], dcs: [] },
+    { name: "Ch4 Ex 2b (DC)", vars: 4, ones: [3,4,7,10,11,14], dcs: [2,13,15] },
+    { name: "Ch4 Ex 3 (DC)", vars: 4, ones: [1,7,10,11,13], dcs: [5,8,15] },
+    { name: "Ch4 Ex 4 (EPI)", vars: 4, ones: [2,3,4,5,6,7,9,10,11,13], dcs: [] },
+    { name: "Ch4 Ex 5 (POS)", vars: 4, ones: [0,1,4,5,10,11,14], dcs: [] },
+    { name: "Don't be Greedy!", vars: 4, ones: [3,4,5,7,9,13,14,15], dcs: [] },
+    { name: "Ch4 S13 (3-var)", vars: 3, ones: [1,3,4,5,6], dcs: [] },
+    { name: "XOR (2-var)", vars: 2, ones: [1,2], dcs: [] }
+  ];
+
+  // Exact BCD -> 7-seg from Ch1 S11 (1=on, 0=off, X=don't care)
+  const SEG7_TABLE = {
+    a: [1,0,1,1,0,1,"X",1,1,1,"X","X","X","X","X","X"],
+    b: [1,1,1,1,1,0,0,1,1,1,"X","X","X","X","X","X"],
+    c: [1,1,0,1,1,1,1,1,1,1,"X","X","X","X","X","X"],
+    d: [1,0,1,1,0,1,1,0,1,"X","X","X","X","X","X","X"],
+    e: [1,0,1,0,0,0,1,0,1,0,"X","X","X","X","X","X"],
+    f: [1,0,0,0,1,1,1,"X",1,1,"X","X","X","X","X","X"],
+    g: [0,0,1,1,1,1,1,0,1,1,"X","X","X","X","X","X"]
+  };
+
+  const kState = {
+    vars: 4,
+    mode: "SOP", // SOP or POS
+    showIdx: true,
+    values: Array(16).fill(0),
+    focusPi: -1,
+    lastSolve: null
+  };
+
+  function loadKmapPreset(vars, ones, dcs) {
+    kState.vars = vars;
+    kState.values = Array(1 << vars).fill(0);
+    ones.forEach(function (m) { if (m < kState.values.length) kState.values[m] = 1; });
+    (dcs || []).forEach(function (m) { if (m < kState.values.length) kState.values[m] = "X"; });
+    kState.focusPi = -1;
+    renderKmap();
+  }
+
+  function kmapLayout(vars) {
+    if (vars === 2) {
+      return { rowLabel: "B", colLabel: "A", rows: [0, 1], cols: [0, 1], rowBits: 1, colBits: 1,
+        cellToM: function (r, c) { return (c << 1) | r; } };
+    }
+    if (vars === 3) {
+      return { rowLabel: "C", colLabel: "AB", rows: [0, 1], cols: GRAY2, rowBits: 1, colBits: 2,
+        cellToM: function (r, c) { return (GRAY2[c] << 1) | r; } };
+    }
+    return { rowLabel: "CD", colLabel: "AB", rows: GRAY2, cols: GRAY2, rowBits: 2, colBits: 2,
+      cellToM: function (r, c) { return (GRAY2[c] << 2) | GRAY2[r]; } };
+  }
+
+  function splitRuns(indices, total) {
+    const set = new Set(indices);
+    if (set.size === total) return [[0, total - 1]];
+    // Check contiguous runs
+    const runs = [];
+    let i = 0;
+    while (i < total) {
+      if (set.has(i)) {
+        let j = i;
+        while (j + 1 < total && set.has(j + 1)) j++;
+        runs.push([i, j]);
+        i = j + 1;
+      } else i++;
+    }
+    return runs;
+  }
+
+  function drawKmapLoops() {
+    const svg = $("kmap-svg");
+    const layer = $("kmap-cells");
+    if (!svg || !layer || !kState.lastSolve) return;
+    const rect = layer.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+
+    const lay = kmapLayout(kState.vars);
+    const nRows = lay.rows.length;
+    const nCols = lay.cols.length;
+    const cw = rect.width / nCols;
+    const ch = rect.height / nRows;
+
+    svg.setAttribute("viewBox", "0 0 " + rect.width + " " + rect.height);
+    const cover = kState.lastSolve.cover;
+    let out = "";
+
+    cover.forEach(function (pi, idx) {
+      if (kState.focusPi >= 0 && kState.focusPi !== idx) return;
+      const color = LOOP_COLORS[idx % LOOP_COLORS.length];
+      const pad = 5 + (idx % 3) * 4;
+      const rSet = new Set();
+      const cSet = new Set();
+      for (let r = 0; r < nRows; r++) {
+        for (let c = 0; c < nCols; c++) {
+          const m = lay.cellToM(r, c);
+          if (pi.minterms.indexOf(m) >= 0) {
+            rSet.add(r); cSet.add(c);
+          }
+        }
+      }
+      const rRuns = splitRuns(Array.from(rSet), nRows);
+      const cRuns = splitRuns(Array.from(cSet), nCols);
+      const wrapR = rRuns.length > 1;
+      const wrapC = cRuns.length > 1;
+
+      rRuns.forEach(function (rr) {
+        cRuns.forEach(function (cc) {
+          let x = cc[0] * cw + pad;
+          let y = rr[0] * ch + pad;
+          let w = (cc[1] - cc[0] + 1) * cw - pad * 2;
+          let h = (rr[1] - rr[0] + 1) * ch - pad * 2;
+          if (wrapC && cc[0] === 0) { x = -18; w = (cc[1] + 1) * cw - pad + 18; }
+          if (wrapC && cc[1] === nCols - 1) { w = (cc[1] - cc[0] + 1) * cw - pad + 18; }
+          if (wrapR && rr[0] === 0) { y = -18; h = (rr[1] + 1) * ch - pad + 18; }
+          if (wrapR && rr[1] === nRows - 1) { h = (rr[1] - rr[0] + 1) * ch - pad + 18; }
+
+          out += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) +
+            '" width="' + Math.max(8, w).toFixed(1) + '" height="' + Math.max(8, h).toFixed(1) +
+            '" rx="12" fill="none" stroke="' + color +
+            '" stroke-width="2.5" stroke-opacity="0.9"></rect>';
+        });
+      });
+    });
+
+    svg.innerHTML = out;
+  }
+
+  function renderKmap() {
+    const lay = kmapLayout(kState.vars);
+    const nRows = lay.rows.length;
+    const nCols = lay.cols.length;
+
+    const ones = [], zeros = [], dcs = [];
+    for (let m = 0; m < (1 << kState.vars); m++) {
+      if (kState.values[m] === 1) ones.push(m);
+      else if (kState.values[m] === 0) zeros.push(m);
+      else dcs.push(m);
+    }
+
+    const sopRes = qmSolve(kState.vars, ones, dcs);
+    const posRes = qmSolve(kState.vars, zeros, dcs);
+    const activeRes = kState.mode === "SOP" ? sopRes : posRes;
+    kState.lastSolve = activeRes;
+
+    const starSet = new Set();
+    activeRes.epis.forEach(function (ep) {
+      ep.stars.forEach(function (m) { starSet.add(m); });
+    });
+
+    // Update variable buttons
+    document.querySelectorAll(".kvar-btn").forEach(function (b) {
+      b.setAttribute("aria-pressed", Number(b.dataset.vars) === kState.vars ? "true" : "false");
+    });
+    document.querySelectorAll(".kmode-btn").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.mode === kState.mode ? "true" : "false");
+    });
+
+    // Render K-Map Grid
+    const wrap = $("kmap-wrap");
+    wrap.style.gridTemplateColumns = "70px minmax(0, 1fr)";
+    let colHdrHtml = '<div style="display:grid; grid-template-columns:repeat(' + nCols + ', minmax(0,1fr));">';
+    for (let c = 0; c < nCols; c++) {
+      colHdrHtml += '<div class="kmap-colhdr">' + toBin(lay.cols[c], lay.colBits) + '</div>';
+    }
+    colHdrHtml += '</div>';
+
+    let rowHdrHtml = '<div style="display:grid; grid-template-rows:repeat(' + nRows + ', minmax(0,1fr));">';
+    for (let r = 0; r < nRows; r++) {
+      rowHdrHtml += '<div class="kmap-rowhdr">' + toBin(lay.rows[r], lay.rowBits) + '</div>';
+    }
+    rowHdrHtml += '</div>';
+
+    let cellsHtml = '<div class="kmap-cells-layer" id="kmap-cells" style="grid-template-columns:repeat(' + nCols + ', minmax(0,1fr));">';
+    for (let r = 0; r < nRows; r++) {
+      for (let c = 0; c < nCols; c++) {
+        const m = lay.cellToM(r, c);
+        const val = kState.values[m];
+        const isStar = starSet.has(m);
+        cellsHtml += '<button type="button" class="kmap-cell" data-m="' + m + '" data-val="' + val + '" aria-label="minterm ' + m + ' value ' + val + '">' +
+          (kState.showIdx ? '<span class="kmap-mindex">' + m + '</span>' : "") +
+          (isStar ? '<span class="kmap-epi-star">*</span>' : "") +
+          '<span>' + val + '</span>' +
+        '</button>';
+      }
+    }
+    cellsHtml += '<svg class="kmap-svg-overlay" id="kmap-svg"></svg></div>';
+
+    wrap.innerHTML =
+      '<div class="kmap-corner">' + lay.rowLabel + ' \\ ' + lay.colLabel + '</div>' +
+      colHdrHtml + rowHdrHtml + cellsHtml;
+
+    wrap.querySelectorAll(".kmap-cell").forEach(function (cell) {
+      cell.addEventListener("click", function () {
+        const m = Number(cell.dataset.m);
+        const cur = kState.values[m];
+        kState.values[m] = cur === 0 ? 1 : (cur === 1 ? "X" : 0);
+        kState.focusPi = -1;
+        renderKmap();
+      });
+      cell.addEventListener("mouseenter", function () {
+        const row = document.querySelector('#kmap-tt tr[data-m="' + cell.dataset.m + '"]');
+        if (row) row.classList.add("active-row");
+      });
+      cell.addEventListener("mouseleave", function () {
+        const row = document.querySelector('#kmap-tt tr[data-m="' + cell.dataset.m + '"]');
+        if (row) row.classList.remove("active-row");
+      });
+    });
+
+    // Outputs
+    $("kmap-expr-label").textContent = kState.mode === "SOP" ? "Minimum SOP" : "Minimum POS";
+    $("kmap-expr").textContent = kState.mode === "SOP"
+      ? "F = " + sopRes.expr
+      : "F = " + posRes.posExpr;
+    $("kmap-canon").textContent =
+      "Σm(" + (ones.join(", ") || "—") + ")" +
+      (dcs.length ? " + Σd(" + dcs.join(", ") + ")" : "");
+
+    const litCount = activeRes.cover.reduce(function (s, p) { return s + (p.literals || 0); }, 0);
+    $("kmap-cost").textContent = activeRes.cover.length + " terms | " + litCount + " literals | " + activeRes.epis.length + " EPI";
+
+    // Loop chips
+    const chips = $("kmap-chips");
+    if (activeRes.cover.length === 0) {
+      chips.innerHTML = '<span style="color:var(--color-muted); font-size:13.5px;">ยังไม่มีวงกลุ่ม (ฟังก์ชันคงที่)</span>';
+    } else {
+      chips.innerHTML = activeRes.cover.map(function (p, i) {
+        const label = kState.mode === "SOP" ? p.term : p.posTerm;
+        const pressed = kState.focusPi === i ? "true" : "false";
+        return '<button type="button" class="pi-chip" data-idx="' + i + '" aria-pressed="' + pressed + '">' +
+          '<span class="pi-swatch" style="background:' + LOOP_COLORS[i % LOOP_COLORS.length] + '"></span>' +
+          '<span>' + esc(label) + (p.essential ? " (EPI)" : "") + '</span>' +
+        '</button>';
+      }).join("");
+      chips.querySelectorAll(".pi-chip").forEach(function (ch) {
+        ch.addEventListener("click", function () {
+          const idx = Number(ch.dataset.idx);
+          kState.focusPi = kState.focusPi === idx ? -1 : idx;
+          renderKmap();
+        });
+      });
+    }
+
+    // All Prime Implicants
+    $("kmap-all-pis").textContent = activeRes.pis.length
+      ? activeRes.pis.map(function (p) {
+          const t = kState.mode === "SOP" ? p.term : p.posTerm;
+          return t + (p.essential ? "*" : "");
+        }).join(", ")
+      : "—";
+
+    // Truth table
+    const vNames = kState.vars === 2 ? ["A", "B"] : (kState.vars === 3 ? ["A", "B", "C"] : ["A", "B", "C", "D"]);
+    let tt = '<thead><tr><th>m</th>' + vNames.map(function (n) { return "<th>" + n + "</th>"; }).join("") + '<th>F</th></tr></thead><tbody>';
+    for (let m = 0; m < (1 << kState.vars); m++) {
+      const bits = toBin(m, kState.vars);
+      tt += '<tr data-m="' + m + '"><td class="mono">' + m + '</td>' +
+        bits.split("").map(function (b) { return '<td class="mono">' + b + '</td>'; }).join("") +
+        '<td class="mono" style="font-weight:500;">' + kState.values[m] + '</td></tr>';
+    }
+    tt += '</tbody>';
+    $("kmap-tt").innerHTML = tt;
+
+    $("kmap-tt").querySelectorAll("tbody tr").forEach(function (tr) {
+      tr.addEventListener("click", function () {
+        const m = Number(tr.dataset.m);
+        const cur = kState.values[m];
+        kState.values[m] = cur === 0 ? 1 : (cur === 1 ? "X" : 0);
+        renderKmap();
+      });
+      tr.addEventListener("mouseenter", function () {
+        const cell = document.querySelector('.kmap-cell[data-m="' + tr.dataset.m + '"]');
+        if (cell) cell.classList.add("highlighted");
+      });
+      tr.addEventListener("mouseleave", function () {
+        const cell = document.querySelector('.kmap-cell[data-m="' + tr.dataset.m + '"]');
+        if (cell) cell.classList.remove("highlighted");
+      });
+    });
+
+    requestAnimationFrame(drawKmapLoops);
+  }
+
+  function initKmap() {
+    const pRow = $("kmap-presets");
+    pRow.innerHTML = KMAP_PRESETS.map(function (p, i) {
+      return '<button type="button" class="btn btn-sm" data-p="' + i + '">' + esc(p.name) + '</button>';
+    }).join("");
+    pRow.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        const p = KMAP_PRESETS[Number(b.dataset.p)];
+        loadKmapPreset(p.vars, p.ones, p.dcs);
+      });
+    });
+
+    document.querySelectorAll(".kvar-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        loadKmapPreset(Number(b.dataset.vars), [], []);
+      });
+    });
+    document.querySelectorAll(".kmode-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        kState.mode = b.dataset.mode;
+        kState.focusPi = -1;
+        renderKmap();
+      });
+    });
+    $("kmap-clear").addEventListener("click", function () {
+      kState.values = Array(1 << kState.vars).fill(0);
+      kState.focusPi = -1;
+      renderKmap();
+    });
+    $("kmap-rand").addEventListener("click", function () {
+      kState.values = Array.from({ length: 1 << kState.vars }, function () {
+        const r = Math.random();
+        return r < 0.45 ? 0 : (r < 0.9 ? 1 : "X");
+      });
+      kState.focusPi = -1;
+      renderKmap();
+    });
+    $("kmap-toggle-idx").addEventListener("click", function () {
+      kState.showIdx = !kState.showIdx;
+      renderKmap();
+    });
+
+    window.addEventListener("resize", function () {
+      if ($("ws-kmap").classList.contains("active")) drawKmapLoops();
+    });
+
+    loadKmapPreset(4, KMAP_PRESETS[0].ones, KMAP_PRESETS[0].dcs);
+  }
+
+  // ---------------- Number Systems Lab ----------------
+  function switchNumSub(sub) {
+    document.querySelectorAll(".num-sub-btn").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.sub === sub ? "true" : "false");
+    });
+    document.querySelectorAll(".num-pane").forEach(function (p) {
+      p.style.display = p.id === "num-" + sub ? "block" : "none";
+    });
+  }
+
+  document.querySelectorAll(".num-sub-btn").forEach(function (b) {
+    b.addEventListener("click", function () { switchNumSub(b.dataset.sub); });
+  });
+
+  // Sub-lab A: Multi-base converter & bit flipper
+  let convBits = 8;
+  let convVal = 47;
+
+  function renderConv() {
+    const mask = (1 << convBits) - 1;
+    convVal = convVal & mask;
+    const binStr = toBin(convVal, convBits);
+    const msb = (convVal >> (convBits - 1)) & 1;
+    const signed2 = msb ? convVal - (1 << convBits) : convVal;
+    const magSM = convVal & ((1 << (convBits - 1)) - 1);
+    const smVal = msb ? (magSM === 0 ? "-0" : "-" + magSM) : "+" + magSM;
+    const onesVal = msb ? -((~convVal) & mask) : convVal;
+    const extBits = Math.min(16, convBits + 4);
+    const extStr = (msb ? "1" : "0").repeat(extBits - convBits) + binStr;
+
+    $("conv-bin-input").value = binStr;
+    $("conv-dec-input").value = String(convVal);
+    $("conv-hex-input").value = convVal.toString(16).toUpperCase();
+    $("conv-oct-input").value = convVal.toString(8);
+
+    $("conv-unsigned").textContent = String(convVal);
+    $("conv-sm").textContent = String(smVal);
+    $("conv-1c").textContent = msb && onesVal === 0 ? "-0" : String(onesVal);
+    $("conv-2c").textContent = String(signed2);
+    $("conv-ext").textContent = extBits + "-bit: " + extStr;
+
+    // BCD (if <= 99)
+    if (convVal <= 99) {
+      const d1 = Math.floor(convVal / 10);
+      const d0 = convVal % 10;
+      $("conv-bcd").textContent = "8421: " + toBin(d1, 4) + " " + toBin(d0, 4) + " | Excess-3: " + toBin(d1 + 3, 4) + " " + toBin(d0 + 3, 4);
+    } else {
+      $("conv-bcd").textContent = "ช่วงตัวอย่าง BCD: 0–99";
+    }
+
+    const row = $("conv-bits-row");
+    row.innerHTML = "";
+    for (let b = convBits - 1; b >= 0; b--) {
+      const bit = (convVal >> b) & 1;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "bit-btn";
+      btn.dataset.bit = String(bit);
+      btn.innerHTML = '<span>' + bit + '</span><span class="bidx">' + b + '</span>';
+      btn.addEventListener("click", (function (bitPos) {
+        return function () {
+          convVal ^= (1 << bitPos);
+          renderConv();
+        };
+      })(b));
+      row.appendChild(btn);
+    }
+  }
+
+  $("conv-width").addEventListener("change", function (e) {
+    convBits = Number(e.target.value);
+    renderConv();
+  });
+  $("conv-dec-input").addEventListener("input", function (e) {
+    const n = parseInt(e.target.value, 10);
+    if (!isNaN(n)) { convVal = n; renderConv(); }
+  });
+  $("conv-bin-input").addEventListener("input", function (e) {
+    const s = e.target.value.replace(/[^01]/g, "");
+    if (s.length) { convVal = parseInt(s, 2); renderConv(); }
+  });
+  $("conv-hex-input").addEventListener("input", function (e) {
+    const s = e.target.value.replace(/[^0-9a-fA-F]/g, "");
+    if (s.length) { convVal = parseInt(s, 16); renderConv(); }
+  });
+  $("conv-oct-input").addEventListener("input", function (e) {
+    const s = e.target.value.replace(/[^0-7]/g, "");
+    if (s.length) { convVal = parseInt(s, 8); renderConv(); }
+  });
+
+  // Sub-lab B: 2's Complement Adder / Subtractor
+  function signedVal(u, bits) {
+    const mask = (1 << bits) - 1;
+    u &= mask;
+    return (u >> (bits - 1)) & 1 ? u - (1 << bits) : u;
+  }
+
+  function renderAdder() {
+    const bits = Number($("add-width").value);
+    const op = $("add-op").value;
+    const rawA = parseInt($("add-a").value, 10) || 0;
+    const rawB = parseInt($("add-b").value, 10) || 0;
+    const mask = (1 << bits) - 1;
+
+    const uA = rawA & mask;
+    const uB = rawB & mask;
+    const b1c = (~uB) & mask;
+    const bEff = op === "-" ? (b1c + 1) & mask : uB;
+
+    // Column-by-column addition
+    let carry = 0;
+    const carries = Array(bits + 1).fill(0);
+    let sumU = 0;
+    for (let i = 0; i < bits; i++) {
+      const ba = (uA >> i) & 1;
+      const bb = (bEff >> i) & 1;
+      const s = ba + bb + carry;
+      if (s & 1) sumU |= (1 << i);
+      carry = s >> 1;
+      carries[i + 1] = carry;
+    }
+
+    const cInMSB = carries[bits - 1];
+    const cOutMSB = carries[bits];
+    const ovfHardware = cInMSB !== cOutMSB;
+    const sA = signedVal(uA, bits);
+    const sB = signedVal(uB, bits);
+    const sEff = signedVal(bEff, bits);
+    const sSum = signedVal(sumU, bits);
+    const trueMath = op === "-" ? (sA - sB) : (sA + sB);
+
+    const carryRow = carries.slice(1).reverse().join("");
+    let txt = "Carry:   " + carryRow + "  (C_in MSB=" + cInMSB + ", C_out=" + cOutMSB + ")\n";
+    txt += "  A  :   " + toBin(uA, bits) + "   (" + (sA >= 0 ? "+" : "") + sA + ")\n";
+    if (op === "-") {
+      txt += "  B  :   " + toBin(uB, bits) + "   (" + (sB >= 0 ? "+" : "") + sB + ")\n";
+      txt += "1's(~B): " + toBin(b1c, bits) + "\n";
+      txt += "2's(-B): " + toBin(bEff, bits) + "   (" + (sEff >= 0 ? "+" : "") + sEff + ")\n";
+    } else {
+      txt += "+ B  :   " + toBin(uB, bits) + "   (" + (sB >= 0 ? "+" : "") + sB + ")\n";
+    }
+    txt += "-------- " + "-".repeat(bits) + "\n";
+    txt += "Sum  : (" + cOutMSB + ")" + toBin(sumU, bits) + "   (ตัด carry out ทิ้ง → " + (sSum >= 0 ? "+" : "") + sSum + ")";
+
+    $("add-out").textContent = txt;
+    const badge = $("add-ovf-badge");
+    if (ovfHardware) {
+      badge.className = "pill-stat pill-bad";
+      badge.textContent = "OVERFLOW! ค่าจริง = " + trueMath + " เกินช่วง [" + (-(1 << (bits - 1))) + ", +" + ((1 << (bits - 1)) - 1) + "]";
+    } else {
+      badge.className = "pill-stat pill-ok";
+      badge.textContent = "ไม่มี Overflow (คำตอบถูกต้อง = " + sSum + ")";
+    }
+  }
+
+  ["add-width", "add-op", "add-a", "add-b"].forEach(function (id) {
+    $(id).addEventListener("input", renderAdder);
+    $(id).addEventListener("change", renderAdder);
+  });
+
+  document.querySelectorAll(".add-preset").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      $("add-width").value = btn.dataset.bits;
+      $("add-op").value = btn.dataset.op;
+      $("add-a").value = btn.dataset.a;
+      $("add-b").value = btn.dataset.b;
+      renderAdder();
+    });
+  });
+
+  // Sub-lab C: IEEE 754 Single Precision 32-bit
+  const f32Buf = new ArrayBuffer(4);
+  const f32View = new DataView(f32Buf);
+  f32View.setFloat32(0, -0.75, false);
+
+  function renderIEEE() {
+    const u = f32View.getUint32(0, false);
+    const val = f32View.getFloat32(0, false);
+    const sign = (u >>> 31) & 1;
+    const exp = (u >>> 23) & 0xff;
+    const frac = u & 0x7fffff;
+
+    $("ieee-dec").value = Number.isFinite(val) ? String(val) : "";
+    $("ieee-hex").textContent = "0x" + u.toString(16).toUpperCase().padStart(8, "0");
+    $("ieee-sign-info").textContent = sign + (sign ? " (ลบ)" : " (บวก)");
+    $("ieee-exp-info").textContent = exp + " (binary: " + toBin(exp, 8) + ", bias: " + (exp === 0 ? "-126" : (exp === 255 ? "special" : String(exp - 127))) + ")";
+
+    let fracVal = 0;
+    for (let i = 0; i < 23; i++) {
+      if ((frac >>> (22 - i)) & 1) fracVal += Math.pow(2, -(i + 1));
+    }
+    $("ieee-frac-info").textContent = fracVal.toPrecision(7);
+
+    let formulaText = "";
+    if (exp === 255) {
+      formulaText = frac === 0 ? (sign ? "-Infinity" : "+Infinity") : "NaN (Not a Number)";
+    } else if (exp === 0 && frac === 0) {
+      formulaText = sign ? "-0.0 (Negative Zero)" : "+0.0 (Zero)";
+    } else if (exp === 0) {
+      formulaText = "Denormalized: (−1)^" + sign + " × (0 + " + fracVal.toPrecision(6) + ") × 2^(−126) = " + val;
+    } else {
+      formulaText = "Normalized: (−1)^" + sign + " × (1 + " + fracVal.toPrecision(6) + ") × 2^(" + exp + " − 127) = " + val;
+    }
+    $("ieee-formula").textContent = formulaText;
+
+    const row = $("ieee-bits");
+    row.innerHTML = "";
+    for (let b = 31; b >= 0; b--) {
+      const bit = (u >>> b) & 1;
+      const cls = b === 31 ? "ieee-s" : (b >= 23 ? "ieee-e" : "ieee-f");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "bit-btn " + cls;
+      btn.dataset.bit = String(bit);
+      btn.style.width = "28px";
+      btn.style.height = "40px";
+      btn.innerHTML = '<span>' + bit + '</span><span class="bidx">' + b + '</span>';
+      btn.addEventListener("click", (function (bitPos) {
+        return function () {
+          const nu = (f32View.getUint32(0, false) ^ (1 << bitPos)) >>> 0;
+          f32View.setUint32(0, nu, false);
+          renderIEEE();
+        };
+      })(b));
+      row.appendChild(btn);
+    }
+  }
+
+  $("ieee-dec").addEventListener("input", function (e) {
+    const v = parseFloat(e.target.value);
+    if (!isNaN(v)) {
+      f32View.setFloat32(0, v, false);
+      renderIEEE();
+    }
+  });
+  document.querySelectorAll(".ieee-preset").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      f32View.setFloat32(0, parseFloat(btn.dataset.val), false);
+      renderIEEE();
+    });
+  });
+
+  // ---------------- CMOS, Boolean Parser & 7-Segment Lab ----------------
+  function switchCmosSub(sub) {
+    document.querySelectorAll(".cmos-sub-btn").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.sub === sub ? "true" : "false");
+    });
+    document.querySelectorAll(".cmos-pane").forEach(function (p) {
+      p.style.display = p.id === "cmos-" + sub ? "block" : "none";
+    });
+  }
+
+  document.querySelectorAll(".cmos-sub-btn").forEach(function (b) {
+    b.addEventListener("click", function () { switchCmosSub(b.dataset.sub); });
+  });
+
+  const cmosState = { gate: "NAND2", A: 0, B: 1, C: 0 };
+
+  function evalCmos(gate, A, B, C) {
+    if (gate === "NOT") return A ? 0 : 1;
+    if (gate === "NAND2") return (A && B) ? 0 : 1;
+    if (gate === "NOR2") return (A || B) ? 0 : 1;
+    if (gate === "NOR3") return (A || B || C) ? 0 : 1;
+    if (gate === "AND2") return (A && B) ? 1 : 0;
+    if (gate === "OR2") return (A || B) ? 1 : 0;
+    return 0;
+  }
+
+  function mosBox(x, y, label, on, type) {
+    const fill = on ? (type === "P" ? "var(--color-ok-soft)" : "var(--color-bad-soft)") : "var(--color-paper-3)";
+    const stroke = on ? (type === "P" ? "var(--color-ok)" : "var(--color-bad)") : "var(--color-wire-off)";
+    const txtColor = on ? "var(--color-ink)" : "var(--color-muted)";
+    return '<rect x="' + (x - 28) + '" y="' + (y - 16) + '" width="56" height="32" rx="6" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2"></rect>' +
+      '<text x="' + x + '" y="' + (y + 5) + '" text-anchor="middle" font-size="11.5" font-family="var(--font-outlier)" fill="' + txtColor + '">' + label + '</text>';
+  }
+
+  function wire(x1, y1, x2, y2, on, color) {
+    const c = on ? color : "var(--color-wire-off)";
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + c + '" stroke-width="' + (on ? "3" : "1.8") + '" stroke-linecap="round"></line>';
+  }
+
+  function renderCmos() {
+    const g = cmosState.gate;
+    const A = cmosState.A, B = cmosState.B, C = cmosState.C;
+    const showB = g !== "NOT";
+    const showC = g === "NOR3";
+
+    $("cmos-btn-b").style.display = showB ? "inline-flex" : "none";
+    $("cmos-btn-c").style.display = showC ? "inline-flex" : "none";
+    $("cmos-btn-a").textContent = "A = " + A;
+    $("cmos-btn-b").textContent = "B = " + B;
+    $("cmos-btn-c").textContent = "C = " + C;
+    $("cmos-btn-a").setAttribute("aria-pressed", A ? "true" : "false");
+    $("cmos-btn-b").setAttribute("aria-pressed", B ? "true" : "false");
+    $("cmos-btn-c").setAttribute("aria-pressed", C ? "true" : "false");
+
+    const out = evalCmos(g, A, B, C);
+    const hasInv = g === "AND2" || g === "OR2";
+    const coreOut = hasInv ? (out ? 0 : 1) : out;
+    const hiColor = "var(--color-ok)";
+    const loColor = "var(--color-bad)";
+
+    let svg = '<svg viewBox="0 0 420 300" aria-label="CMOS schematic">';
+    const cx = hasInv ? 160 : 210;
+    svg += '<text x="' + cx + '" y="22" text-anchor="middle" font-size="12" font-family="var(--font-outlier)" fill="var(--color-ok)">+VDD (1)</text>';
+    svg += wire(cx - 50, 30, cx + 50, 30, coreOut === 1, hiColor);
+    svg += '<text x="' + cx + '" y="288" text-anchor="middle" font-size="12" font-family="var(--font-outlier)" fill="var(--color-bad)">GND (0)</text>';
+    svg += wire(cx - 50, 266, cx + 50, 266, coreOut === 0, loColor);
+
+    if (g === "NOT") {
+      const pOn = A === 0, nOn = A === 1;
+      svg += wire(cx, 30, cx, 148, pOn, hiColor);
+      svg += wire(cx, 148, cx, 266, nOn, loColor);
+      svg += mosBox(cx, 88, "P: A=" + A, pOn, "P");
+      svg += mosBox(cx, 208, "N: A=" + A, nOn, "N");
+    } else if (g === "NAND2" || g === "AND2") {
+      // PMOS parallel, NMOS series
+      const pA = A === 0, pB = B === 0, nA = A === 1, nB = B === 1;
+      svg += wire(cx - 52, 30, cx - 52, 148, pA, hiColor);
+      svg += wire(cx + 52, 30, cx + 52, 148, pB, hiColor);
+      svg += wire(cx - 52, 148, cx + 52, 148, coreOut === 1, hiColor);
+      svg += wire(cx, 148, cx, 266, nA && nB, loColor);
+      svg += mosBox(cx - 52, 88, "P: A=" + A, pA, "P");
+      svg += mosBox(cx + 52, 88, "P: B=" + B, pB, "P");
+      svg += mosBox(cx, 186, "N: A=" + A, nA, "N");
+      svg += mosBox(cx, 232, "N: B=" + B, nB, "N");
+    } else if (g === "NOR2" || g === "OR2") {
+      // PMOS series, NMOS parallel
+      const pA = A === 0, pB = B === 0, nA = A === 1, nB = B === 1;
+      svg += wire(cx, 30, cx, 148, pA && pB, hiColor);
+      svg += wire(cx - 52, 148, cx + 52, 148, coreOut === 0, loColor);
+      svg += wire(cx - 52, 148, cx - 52, 266, nA, loColor);
+      svg += wire(cx + 52, 148, cx + 52, 266, nB, loColor);
+      svg += mosBox(cx, 66, "P: A=" + A, pA, "P");
+      svg += mosBox(cx, 112, "P: B=" + B, pB, "P");
+      svg += mosBox(cx - 52, 208, "N: A=" + A, nA, "N");
+      svg += mosBox(cx + 52, 208, "N: B=" + B, nB, "N");
+    } else if (g === "NOR3") {
+      const pA = A === 0, pB = B === 0, pC = C === 0;
+      const nA = A === 1, nB = B === 1, nC = C === 1;
+      svg += wire(cx, 30, cx, 152, pA && pB && pC, hiColor);
+      svg += wire(cx - 86, 152, cx + 86, 152, coreOut === 0, loColor);
+      svg += wire(cx - 86, 152, cx - 86, 266, nA, loColor);
+      svg += wire(cx, 152, cx, 266, nB, loColor);
+      svg += wire(cx + 86, 152, cx + 86, 266, nC, loColor);
+      svg += mosBox(cx, 54, "P: A=" + A, pA, "P");
+      svg += mosBox(cx, 92, "P: B=" + B, pB, "P");
+      svg += mosBox(cx, 130, "P: C=" + C, pC, "P");
+      svg += mosBox(cx - 86, 208, "N: A=" + A, nA, "N");
+      svg += mosBox(cx, 208, "N: B=" + B, nB, "N");
+      svg += mosBox(cx + 86, 208, "N: C=" + C, nC, "N");
+    }
+
+    if (hasInv) {
+      svg += wire(cx + 52, 148, 286, 148, true, coreOut === 1 ? hiColor : loColor);
+      svg += '<polygon points="286,126 286,170 326,148" fill="var(--color-paper-3)" stroke="var(--color-ink)" stroke-width="2"></polygon>';
+      svg += '<circle cx="332" cy="148" r="6" fill="var(--color-paper-3)" stroke="var(--color-ink)" stroke-width="2"></circle>';
+      svg += wire(338, 148, 372, 148, true, out === 1 ? hiColor : loColor);
+      svg += '<text x="380" y="153" font-size="14" font-family="var(--font-outlier)" font-weight="500" fill="' + (out ? hiColor : loColor) + '">Z=' + out + '</text>';
+    } else {
+      svg += wire(cx + 52, 148, 336, 148, true, out === 1 ? hiColor : loColor);
+      svg += '<circle cx="' + cx + '" cy="148" r="3.5" fill="' + (out ? hiColor : loColor) + '"></circle>';
+      svg += '<text x="344" y="153" font-size="14" font-family="var(--font-outlier)" font-weight="500" fill="' + (out ? hiColor : loColor) + '">Out=' + out + '</text>';
+    }
+    svg += '</svg>';
+    $("cmos-stage").innerHTML = svg;
+
+    const noteMap = {
+      NOT: "Inverter: 1 PMOS บน + 1 NMOS ล่าง (2 ทรานซิสเตอร์)",
+      NAND2: "NAND: PMOS ขนานด้านบน / NMOS อนุกรมด้านล่าง (4 ทรานซิสเตอร์)",
+      NOR2: "NOR: PMOS อนุกรมด้านบน / NMOS ขนานด้านล่าง (4 ทรานซิสเตอร์)",
+      NOR3: "Practice Ch3 S23 (3-in NOR): PMOS 3 ตัวอนุกรมบน / NMOS 3 ตัวขนานล่าง (6 ทรานซิสเตอร์)",
+      AND2: "AND: NAND + Inverter (6 ทรานซิสเตอร์)",
+      OR2: "OR: NOR + Inverter (6 ทรานซิสเตอร์)"
+    };
+    $("cmos-desc").textContent = noteMap[g];
+    $("cmos-out-badge").className = "pill-stat " + (out ? "pill-ok" : "pill-bad");
+    $("cmos-out-badge").textContent = out ? "Output = 1 (Pull-UP นำ)" : "Output = 0 (Pull-DOWN นำ)";
+
+    // Truth table
+    const nIn = g === "NOT" ? 1 : (g === "NOR3" ? 3 : 2);
+    const names = ["A", "B", "C"].slice(0, nIn);
+    const curM = g === "NOT" ? A : (g === "NOR3" ? (A << 2) | (B << 1) | C : (A << 1) | B);
+    let tbl = '<thead><tr>' + names.map(function (n) { return "<th>" + n + "</th>"; }).join("") + '<th>Out</th></tr></thead><tbody>';
+    for (let m = 0; m < (1 << nIn); m++) {
+      const bA = nIn === 1 ? m : (m >> (nIn - 1)) & 1;
+      const bB = nIn >= 2 ? (m >> (nIn - 2)) & 1 : 0;
+      const bC = nIn === 3 ? m & 1 : 0;
+      const val = evalCmos(g, bA, bB, bC);
+      tbl += '<tr class="' + (m === curM ? "active-row" : "") + '">' +
+        toBin(m, nIn).split("").map(function (ch) { return '<td class="mono">' + ch + '</td>'; }).join("") +
+        '<td class="mono" style="font-weight:500;">' + val + '</td></tr>';
+    }
+    tbl += '</tbody>';
+    $("cmos-tt").innerHTML = tbl;
+  }
+
+  $("cmos-gate-sel").addEventListener("change", function (e) {
+    cmosState.gate = e.target.value;
+    renderCmos();
+  });
+  ["a", "b", "c"].forEach(function (k) {
+    $("cmos-btn-" + k).addEventListener("click", function () {
+      const K = k.toUpperCase();
+      cmosState[K] = cmosState[K] ? 0 : 1;
+      renderCmos();
+    });
+  });
+
+  // Sub-lab B: Safe Boolean Expression Parser (no eval!)
+  function tokenizeBool(src) {
+    const tokens = [];
+    const s = src.replace(/⊕/g, "^").replace(/·/g, "*").replace(/∧/g, "*").replace(/∨/g, "+").replace(/¬/g, "~").replace(/’/g, "'");
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i];
+      if (/\s/.test(ch)) continue;
+      if (/[a-zA-Z]/.test(ch)) tokens.push({ t: "VAR", v: ch.toUpperCase() });
+      else if (ch === "0" || ch === "1") tokens.push({ t: "CONST", v: Number(ch) });
+      else if (ch === "+" || ch === "*" || ch === "^" || ch === "'" || ch === "~" || ch === "!" || ch === "(" || ch === ")") {
+        tokens.push({ t: ch, v: ch });
+      } else {
+        throw new Error("อักขระที่ไม่รองรับ: " + ch);
+      }
+    }
+    // Insert implicit AND
+    const out = [];
+    for (let i = 0; i < tokens.length; i++) {
+      out.push(tokens[i]);
+      if (i + 1 < tokens.length) {
+        const a = tokens[i].t;
+        const b = tokens[i + 1].t;
+        const aEnd = a === "VAR" || a === "CONST" || a === ")" || a === "'";
+        const bStart = b === "VAR" || b === "CONST" || b === "(" || b === "~" || b === "!";
+        if (aEnd && bStart) out.push({ t: "*", v: "*" });
+      }
+    }
+    return out;
+  }
+
+  function parseBool(tokens) {
+    let pos = 0;
+    function peek() { return tokens[pos]; }
+    function eat(t) {
+      const tok = tokens[pos];
+      if (!tok || (t && tok.t !== t)) throw new Error("รูปแบบสมการไม่ถูกต้องใกล้ตำแหน่ง " + (pos + 1));
+      pos++;
+      return tok;
+    }
+    function parseOr() {
+      let node = parseXor();
+      while (peek() && peek().t === "+") {
+        eat("+");
+        node = { op: "OR", l: node, r: parseXor() };
+      }
+      return node;
+    }
+    function parseXor() {
+      let node = parseAnd();
+      while (peek() && peek().t === "^") {
+        eat("^");
+        node = { op: "XOR", l: node, r: parseAnd() };
+      }
+      return node;
+    }
+    function parseAnd() {
+      let node = parseUnary();
+      while (peek() && peek().t === "*") {
+        eat("*");
+        node = { op: "AND", l: node, r: parseUnary() };
+      }
+      return node;
+    }
+    function parseUnary() {
+      if (peek() && (peek().t === "~" || peek().t === "!")) {
+        eat();
+        return { op: "NOT", a: parseUnary() };
+      }
+      let node = parsePrimary();
+      while (peek() && peek().t === "'") {
+        eat("'");
+        node = { op: "NOT", a: node };
+      }
+      return node;
+    }
+    function parsePrimary() {
+      const tok = peek();
+      if (!tok) throw new Error("สมการไม่สมบูรณ์");
+      if (tok.t === "VAR") { eat(); return { op: "VAR", name: tok.v }; }
+      if (tok.t === "CONST") { eat(); return { op: "CONST", val: tok.v }; }
+      if (tok.t === "(") {
+        eat("(");
+        const n = parseOr();
+        eat(")");
+        return n;
+      }
+      throw new Error("พบสัญลักษณ์ไม่คาดคิด: " + tok.v);
+    }
+    const ast = parseOr();
+    if (pos < tokens.length) throw new Error("มีสัญลักษณ์เกินท้ายสมการ");
+    return ast;
+  }
+
+  function evalAst(node, env) {
+    if (node.op === "CONST") return node.val;
+    if (node.op === "VAR") return env[node.name] || 0;
+    if (node.op === "NOT") return evalAst(node.a, env) ? 0 : 1;
+    if (node.op === "AND") return (evalAst(node.l, env) && evalAst(node.r, env)) ? 1 : 0;
+    if (node.op === "OR") return (evalAst(node.l, env) || evalAst(node.r, env)) ? 1 : 0;
+    if (node.op === "XOR") return (evalAst(node.l, env) ^ evalAst(node.r, env));
+    return 0;
+  }
+
+  let lastExprResult = null;
+
+  function runBoolEval() {
+    const src = $("expr-input").value.trim();
+    const err = $("expr-error");
+    err.textContent = "";
+    try {
+      const toks = tokenizeBool(src);
+      const vars = Array.from(new Set(toks.filter(function (t) { return t.t === "VAR"; }).map(function (t) { return t.v; }))).sort();
+      if (vars.length === 0) throw new Error("กรุณาใส่อย่างน้อย 1 ตัวแปร (เช่น A'B + AB')");
+      if (vars.length > 4) throw new Error("รองรับสูงสุด 4 ตัวแปรสำหรับ Truth Table & K-Map");
+      const ast = parseBool(toks);
+      const ones = [], zeros = [];
+      let rows = '<thead><tr><th>m</th>' + vars.map(function (v) { return "<th>" + v + "</th>"; }).join("") + '<th>F</th></tr></thead><tbody>';
+      for (let m = 0; m < (1 << vars.length); m++) {
+        const env = {};
+        const bits = toBin(m, vars.length);
+        vars.forEach(function (v, i) { env[v] = Number(bits[i]); });
+        const f = evalAst(ast, env);
+        if (f) ones.push(m); else zeros.push(m);
+        rows += '<tr><td class="mono">' + m + '</td>' +
+          bits.split("").map(function (b) { return '<td class="mono">' + b + '</td>'; }).join("") +
+          '<td class="mono" style="font-weight:500;">' + f + '</td></tr>';
+      }
+      rows += '</tbody>';
+      $("expr-tt").innerHTML = rows;
+      $("expr-sop").textContent = "Σm(" + (ones.join(", ") || "—") + ")";
+      $("expr-pos").textContent = "ΠM(" + (zeros.join(", ") || "—") + ")";
+
+      const kVars = Math.max(2, vars.length);
+      const minRes = qmSolve(kVars, ones, []);
+      $("expr-min").textContent = "F = " + minRes.expr;
+      lastExprResult = { vars: kVars, ones: ones };
+    } catch (e) {
+      err.textContent = e.message;
+      lastExprResult = null;
+    }
+  }
+
+  $("expr-run").addEventListener("click", runBoolEval);
+  $("expr-input").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") runBoolEval();
+  });
+  document.querySelectorAll(".expr-preset").forEach(function (b) {
+    b.addEventListener("click", function () {
+      $("expr-input").value = b.dataset.expr;
+      runBoolEval();
+    });
+  });
+  $("expr-send-kmap").addEventListener("click", function () {
+    if (!lastExprResult) runBoolEval();
+    if (!lastExprResult) return;
+    switchWorkspace("kmap");
+    loadKmapPreset(lastExprResult.vars, lastExprResult.ones, []);
+  });
+
+  // Sub-lab C: BCD -> 7-Segment Decoder
+  const segState = { val: 6, alt6: false, alt7: false, alt9: false };
+
+  function getSegBits(val) {
+    const out = {};
+    ["a", "b", "c", "d", "e", "f", "g"].forEach(function (k) {
+      let v = SEG7_TABLE[k][val];
+      if (v === "X") {
+        if (val === 6 && k === "a") v = segState.alt6 ? 1 : 0;
+        else if (val === 7 && k === "f") v = segState.alt7 ? 1 : 0;
+        else if (val === 9 && k === "d") v = segState.alt9 ? 1 : 0;
+        else v = 0;
+      }
+      out[k] = v;
+    });
+    return out;
+  }
+
+  function renderSeg7() {
+    const b = getSegBits(segState.val);
+    ["a", "b", "c", "d", "e", "f", "g"].forEach(function (k) {
+      const el = $("seg-bar-" + k);
+      if (el) el.classList.toggle("on", b[k] === 1);
+    });
+    const wxyz = toBin(segState.val, 4);
+    $("seg-wxyz").textContent = "WXYZ = " + wxyz + " (" + (segState.val <= 9 ? "Digit " + segState.val : "Unused BCD → X") + ")";
+    $("seg-bits-table").innerHTML =
+      ["a", "b", "c", "d", "e", "f", "g"].map(function (k) {
+        const raw = SEG7_TABLE[k][segState.val];
+        return '<button type="button" class="btn btn-sm seg-kmap-btn" data-seg="' + k + '">' +
+          k + ': ' + (raw === "X" ? "X(" + b[k] + ")" : raw) +
+        '</button>';
+      }).join("");
+
+    $("seg-bits-table").querySelectorAll(".seg-kmap-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const seg = btn.dataset.seg;
+        const ones = [], dcs = [];
+        SEG7_TABLE[seg].forEach(function (v, idx) {
+          if (v === 1) ones.push(idx);
+          else if (v === "X") dcs.push(idx);
+        });
+        switchWorkspace("kmap");
+        loadKmapPreset(4, ones, dcs);
+      });
+    });
+
+    document.querySelectorAll(".seg-digit-btn").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", Number(btn.dataset.d) === segState.val ? "true" : "false");
+    });
+  }
+
+  function initSeg7() {
+    const digits = $("seg-digits");
+    let html = "";
+    for (let d = 0; d <= 15; d++) {
+      html += '<button type="button" class="btn btn-sm btn-seg seg-digit-btn" data-d="' + d + '">' +
+        (d <= 9 ? d : d + "(X)") +
+      '</button>';
+    }
+    digits.innerHTML = html;
+    digits.querySelectorAll("button").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        segState.val = Number(btn.dataset.d);
+        renderSeg7();
+      });
+    });
+    $("seg-alt6").addEventListener("change", function (e) { segState.alt6 = e.target.checked; renderSeg7(); });
+    $("seg-alt7").addEventListener("change", function (e) { segState.alt7 = e.target.checked; renderSeg7(); });
+    $("seg-alt9").addEventListener("change", function (e) { segState.alt9 = e.target.checked; renderSeg7(); });
+    renderSeg7();
+  }
+
+  // ---------------- Exam Trainer Quiz ----------------
+  const qProgress = readLS("dld_quiz_prog", {}); // key -> chosen idx
+  let qFilter = 0; // 0 = all, 1-4 = ch, 99 = wrong only
+  let qIdx = 0;
+
+  function filteredQuiz() {
+    return DATA.quiz.map(function (item, realIdx) {
+      return { item: item, realIdx: realIdx };
+    }).filter(function (entry) {
+      if (qFilter === 0) return true;
+      if (qFilter === 99) {
+        const picked = qProgress[entry.realIdx];
+        return picked !== undefined && picked !== entry.item.ans;
+      }
+      return entry.item.ch === qFilter;
+    });
+  }
+
+  function renderQuizStats() {
+    let answered = 0, correct = 0;
+    DATA.quiz.forEach(function (it, i) {
+      if (qProgress[i] !== undefined) {
+        answered++;
+        if (qProgress[i] === it.ans) correct++;
+      }
+    });
+    $("quiz-stat-answered").textContent = answered + " / " + DATA.quiz.length;
+    $("quiz-stat-correct").textContent = correct + " ข้อ";
+    $("quiz-stat-pct").textContent = answered ? Math.round((correct / answered) * 100) + "%" : "0%";
+  }
+
+  function renderQuiz() {
+    renderQuizStats();
+    document.querySelectorAll(".qfilt-btn").forEach(function (b) {
+      b.setAttribute("aria-pressed", Number(b.dataset.f) === qFilter ? "true" : "false");
+    });
+
+    const list = filteredQuiz();
+    const box = $("quiz-box");
+    if (list.length === 0) {
+      box.innerHTML = '<p style="color:var(--color-muted);">ไม่มีข้อสอบในหมวดนี้ (ลองเปลี่ยนตัวกรองหรือทำโจทย์ก่อน)</p>';
+      $("quiz-counter").textContent = "0 / 0";
+      return;
+    }
+    if (qIdx >= list.length) qIdx = 0;
+    if (qIdx < 0) qIdx = list.length - 1;
+
+    const entry = list[qIdx];
+    const it = entry.item;
+    const picked = qProgress[entry.realIdx];
+    const keys = ["A", "B", "C", "D"];
+
+    $("quiz-counter").textContent = (qIdx + 1) + " / " + list.length + " (Ch " + it.ch + ")";
+
+    const optsHtml = it.opts.map(function (opt, i) {
+      let cls = "quiz-opt";
+      if (picked !== undefined) {
+        if (i === it.ans) cls += " correct";
+        else if (i === picked) cls += " wrong";
+      }
+      return '<button type="button" class="' + cls + '" data-i="' + i + '"' + (picked !== undefined ? " disabled" : "") + '>' +
+        '<span class="quiz-key">' + keys[i] + '</span>' +
+        '<span>' + esc(opt) + '</span>' +
+      '</button>';
+    }).join("");
+
+    const expHtml = picked !== undefined
+      ? '<div class="quiz-explain' + (picked === it.ans ? "" : " wrong") + '">' +
+          '<strong>' + (picked === it.ans ? "ถูกต้อง" : "ยังไม่ตรง") + ':</strong> ' + esc(it.exp) +
+        '</div>'
+      : "";
+
+    box.innerHTML =
+      '<div class="quiz-q">' + esc(it.q) + '</div>' +
+      '<div class="quiz-opts">' + optsHtml + '</div>' +
+      expHtml;
+
+    box.querySelectorAll(".quiz-opt").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        qProgress[entry.realIdx] = Number(btn.dataset.i);
+        writeLS("dld_quiz_prog", qProgress);
+        renderQuiz();
+      });
+    });
+  }
+
+  document.querySelectorAll(".qfilt-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      qFilter = Number(b.dataset.f);
+      qIdx = 0;
+      renderQuiz();
+    });
+  });
+  $("quiz-prev").addEventListener("click", function () { qIdx--; renderQuiz(); });
+  $("quiz-next").addEventListener("click", function () { qIdx++; renderQuiz(); });
+  $("quiz-reset").addEventListener("click", function () {
+    Object.keys(qProgress).forEach(function (k) { delete qProgress[k]; });
+    writeLS("dld_quiz_prog", qProgress);
+    qIdx = 0;
+    renderQuiz();
+  });
+
+  // ---------------- Errata & Slide Browser ----------------
+  function renderErrata() {
+    const body = $("errata-tbody");
+    body.innerHTML = DATA.errata.map(function (er) {
+      return '<tr>' +
+        '<td class="mono" style="white-space:nowrap;">' + esc(er.loc) + '</td>' +
+        '<td class="mono" style="color:var(--color-bad);">' + esc(er.typo) + '</td>' +
+        '<td>' + esc(er.fix) + '</td>' +
+        '<td><button type="button" class="btn btn-sm er-view" data-src="' + esc(er.slide) + '" data-title="' + esc(er.loc + " — " + er.fix) + '">ดูสไลด์</button></td>' +
+      '</tr>';
+    }).join("");
+    body.querySelectorAll(".er-view").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        openModal(btn.dataset.src, btn.dataset.title);
+      });
+    });
+  }
+
+  let sFilter = 0;
+  function renderSlides() {
+    document.querySelectorAll(".sfilt-btn").forEach(function (b) {
+      b.setAttribute("aria-pressed", Number(b.dataset.ch) === sFilter ? "true" : "false");
+    });
+    const q = $("slide-search").value.trim().toLowerCase();
+    const list = DATA.slides.filter(function (s) {
+      if (sFilter !== 0 && s.ch !== sFilter) return false;
+      if (q && (s.title.toLowerCase().indexOf(q) < 0 && ("ch" + s.ch + " s" + s.s).indexOf(q) < 0)) return false;
+      return true;
+    });
+    $("slide-count").textContent = list.length + " สไลด์";
+    const grid = $("slides-grid");
+    grid.innerHTML = list.map(function (s, idx) {
+      return '<div class="panel" style="padding:10px;">' +
+        '<img class="slide-shot" loading="lazy" src="' + esc(s.file) + '" alt="' + esc(s.title) + '" data-idx="' + idx + '">' +
+        '<div class="slide-shot-cap" style="margin-top:8px;">' +
+          '<span class="mono">Ch' + s.ch + ' S' + s.s + '</span>' +
+          '<span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + esc(s.title) + '</span>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+    grid.querySelectorAll(".slide-shot").forEach(function (img) {
+      img.addEventListener("click", function () {
+        openModal(null, null, list, Number(img.dataset.idx));
+      });
+    });
+  }
+
+  document.querySelectorAll(".sfilt-btn").forEach(function (b) {
+    b.addEventListener("click", function () { sFilter = Number(b.dataset.ch); renderSlides(); });
+  });
+  $("slide-search").addEventListener("input", renderSlides);
+
+  // ---------------- Boot ----------------
+  renderLearn();
+  initKmap();
+  renderConv();
+  renderAdder();
+  renderIEEE();
+  renderCmos();
+  runBoolEval();
+  initSeg7();
+  renderQuiz();
+  renderErrata();
+  renderSlides();
+
+  const params = new URLSearchParams(window.location.search);
+  const pTheme = params.get("theme");
+  if (pTheme === "paper" || pTheme === "graphite") applyTheme(pTheme);
+  const pTab = params.get("tab");
+  const savedWs = readLS("dld_ws", "learn");
+  const validTabs = ["learn", "kmap", "num", "cmos", "exam", "slides"];
+  const initWs = validTabs.indexOf(pTab) >= 0 ? pTab : (validTabs.indexOf(savedWs) >= 0 ? savedWs : "learn");
+  switchWorkspace(initWs);
+  const pSub = params.get("sub");
+  if (initWs === "num" && pSub) switchNumSub(pSub);
+  if (initWs === "cmos" && pSub) switchCmosSub(pSub);
+})();
+
+  </script>
+</body>
+</html>

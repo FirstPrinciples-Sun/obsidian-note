@@ -7,6 +7,7 @@
 ## 📂 โครงสร้างภายใน Vault
 
 - **`Signal/`** — โน้ตวิชา **EN 812102 Circuits, Signals and Systems** (อ.ดร.นวภัค เอื้ออนันต์)
+  - `Chapter_1_Interactive_Lesson.html` — วิดีโอแอนิเมชันพากย์ไทย 16 บท (60 คลิป) + ห้องทดลอง 5-in-1 + ครบ 234 สไลด์ & 50 ตัวอย่าง (Ex 1.1–1.50) + ฝึกสอบ & เฉลยลายมือ (ออฟไลน์ 100%)
   - `00 Map Signal.md` — แผนที่หลักเชื่อมโยงทุกหัวข้อในบทที่ 1
   - `Signal Graph.canvas` — แผนผังแบบ Canvas ดูความสัมพันธ์ของทุกโน้ต
   - `Chapter 1 Complete.md` — สรุปฉบับสมบูรณ์จาก `Chapter 1.pptx` (234 สไลด์) + วิดีโอเลกเชอร์ 6 คาบ
@@ -14,7 +15,17 @@
   - `Exercises Ch1.md` — โจทย์และเฉลยแบบฝึกหัดท้ายบท (พร้อมภาพเฉลยลายมือ) + แนวข้อสอบ 7 หัวข้อ
   - โน้ตย่อยเจาะลึก: `Even-Odd.md`, `Periodic.md`, `Energy-Power.md`, `Basic Signals.md`, `Operations.md`, `System Types.md`, `PDF 1.md`, `คาบที่ 2.md`
   - `assets/` — ภาพประกอบสไลด์ กราฟ สมการ และเฉลยลายมือ (`Ch1_S004.png` – `Ch1_S232.png`)
-- **`Slide_Signal/`** — ไฟล์สไลด์ต้นฉบับ (`Chapter 1.pptx`)
+- **`Slide/`** — ไฟล์สไลด์ต้นฉบับ (`Slide_Signal/`, `Slide_DLD/`)
+- **`DLD/`** — โน้ตวิชา **Digital Logic Design (CPE KKU)** (อ.ดร.ดารณี หอมดี) — ครบทั้ง 4 บท (143 สไลด์ + 98 ภาพประกอบ)
+  - `DLD_Interactive_Studio.html` — สตูดิโอโต้ตอบ (ออฟไลน์ 100%): K-Map Lab สด (QM Solver), เลขฐาน/2's Comp/IEEE 754, CMOS Simulator & 7-Segment, ฝึกสอบ 24 ข้อ, คลังสไลด์ & Errata 14 จุด
+  - `00 Map DLD.md` — แผนที่หลักเชื่อมโยงบทที่ 1–4
+  - `DLD Graph.canvas` — แผนผังแบบ Canvas ดูความสัมพันธ์ของทุกบท
+  - `Chapter 1 - Introduction.md` — กระบวนการออกแบบ, Digital/Analog, Voltage Margins, Combinational vs Sequential, Truth Table, Don't Care (7-Segment)
+  - `Chapter 2 - Number Systems.md` — เลขฐาน, Unsigned/Signed, 1's/2's Complement, Sign Extension, Overflow, BCD, Hex, Fixed-Point, IEEE 754 32-bit
+  - `Chapter 3 - Switching Algebra and Logic Circuit.md` — Boole & Shannon, CMOS, ลอจิกเกต 7 ชนิด, T1–T12, DeMorgan, SOP/POS, Example 1–7, TTL Package Counts
+  - `Chapter 4 - Karnaugh Map.md` — K-Map 2–6 ตัวแปร, Gray Code, Don't be Greedy, Don't Care, PI/EPI, POS, Multiple Output, Example 1–9
+  - `DLD Exam Cheat Sheet & Slide Errata.md` — สรุปสูตรสอบ + Checklist + รวมจุดพิมพ์ผิดในสไลด์ต้นฉบับ
+  - `assets/` — ภาพประกอบสไลด์ วงจร CMOS และ K-Map (`DLD_Ch1_S003.png` – `DLD_Ch4_S030.png`)
 - **`DesignTjinking/`** — โน้ตอบรม *Mastering Design Thinking for Innovation*
 
 ---

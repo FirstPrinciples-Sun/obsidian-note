@@ -1,0 +1,26 @@
+{
+	"nodes":[
+		{"id":"d1d0000000000001","type":"group","x":-400,"y":-260,"width":2680,"height":1340,"color":"5","label":"Digital Logic Design (DLD) — 4 Chapters (143 Slides)"},
+		{"id":"d1d0000000000002","type":"file","file":"DLD/00 Map DLD.md","x":580,"y":-180,"width":440,"height":340,"color":"6"},
+		{"id":"d1d0000000000003","type":"file","file":"DLD/Chapter 1 - Introduction.md","x":-360,"y":240,"width":420,"height":270,"color":"4"},
+		{"id":"d1d0000000000004","type":"file","file":"DLD/Chapter 2 - Number Systems.md","x":400,"y":240,"width":360,"height":200,"color":"3"},
+		{"id":"d1d0000000000007","type":"file","file":"DLD/DLD Exam Cheat Sheet & Slide Errata.md","x":540,"y":560,"width":520,"height":440,"color":"5"},
+		{"id":"d1d0000000000008","type":"text","text":"### แหล่งข้อมูลต้นฉบับ\n- `Slide/Slide_DLD/2026 DLD-Slides Chap1.pdf` (12 slides)\n- `Slide/Slide_DLD/2026 DLD-Slides Chap2.pdf` (35 slides)\n- `Slide/Slide_DLD/2026 DLD-Slides Chap3.pdf` (66 slides)\n- `Slide/Slide_DLD/2026 DLD-Slides Chap4.pdf` (30 slides)\n- ภาพประกอบ: `DLD/assets/` (98 PNGs)","x":-20,"y":-220,"width":440,"height":310},
+		{"id":"d1d0000000000009","type":"text","text":"### จุดเชื่อมสำคัญข้ามบท\n- **Ch1 → Ch2:** $n$ บิตเก็บได้ $2^n$ สถานะ\n- **Ch1 → Ch3:** ช่วงแรงดัน + Truth Table\n- **Ch1 → Ch4:** Don't Care (`X`) จาก 7-Segment\n- **Ch3 → Ch4:** T1–T12, SOP/POS, DeMorgan\n- **Ch4:** ระวัง *Don't be greedy!* และแชร์เกต Multi-Output","x":1160,"y":-60,"width":460,"height":150},
+		{"id":"d1d0000000000006","type":"file","file":"DLD/Chapter 4 - Karnaugh Map.md","x":1680,"y":240,"width":360,"height":200,"color":"1"},
+		{"id":"d1d0000000000005","type":"file","file":"DLD/Chapter 3 - Switching Algebra and Logic Circuit.md","x":1060,"y":275,"width":380,"height":200,"color":"2"}
+	],
+	"edges":[
+		{"id":"e1d0000000000001","fromNode":"d1d0000000000002","fromSide":"bottom","toNode":"d1d0000000000003","toSide":"top","label":"Ch 1"},
+		{"id":"e1d0000000000002","fromNode":"d1d0000000000002","fromSide":"bottom","toNode":"d1d0000000000004","toSide":"top","label":"Ch 2"},
+		{"id":"e1d0000000000003","fromNode":"d1d0000000000002","fromSide":"bottom","toNode":"d1d0000000000005","toSide":"top","label":"Ch 3"},
+		{"id":"e1d0000000000004","fromNode":"d1d0000000000002","fromSide":"bottom","toNode":"d1d0000000000006","toSide":"top","label":"Ch 4"},
+		{"id":"e1d0000000000005","fromNode":"d1d0000000000003","fromSide":"right","toNode":"d1d0000000000004","toSide":"left","label":"2^n states"},
+		{"id":"e1d0000000000006","fromNode":"d1d0000000000004","fromSide":"right","toNode":"d1d0000000000005","toSide":"left","label":"binary 0/1"},
+		{"id":"e1d0000000000007","fromNode":"d1d0000000000005","fromSide":"right","toNode":"d1d0000000000006","toSide":"left","label":"SOP/POS"},
+		{"id":"e1d0000000000008","fromNode":"d1d0000000000003","fromSide":"bottom","toNode":"d1d0000000000007","toSide":"left","label":"Don't Care & margins"},
+		{"id":"e1d0000000000009","fromNode":"d1d0000000000004","fromSide":"bottom","toNode":"d1d0000000000007","toSide":"top","label":"Ranges & IEEE 754"},
+		{"id":"e1d0000000000010","fromNode":"d1d0000000000005","fromSide":"bottom","toNode":"d1d0000000000007","toSide":"top","label":"T1-T12 & CMOS"},
+		{"id":"e1d0000000000011","fromNode":"d1d0000000000006","fromSide":"bottom","toNode":"d1d0000000000007","toSide":"right","label":"K-Map checklist"}
+	]
+}
